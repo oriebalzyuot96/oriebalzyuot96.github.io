@@ -20,8 +20,8 @@
   const save = () => { try { localStorage.setItem('oa-prefs', JSON.stringify(prefs)); } catch (e) {} };
   const reducedMotion = () => prefs.motion === 'reduced' || (prefs.motion === 'system' && reduceMQ.matches);
   /* premium themes ("skins") are full token sets with their own light/dark base */
-  const SKINS = { aurora: 'dark', sakura: 'light', mochi: 'light' };
-  const SKIN_BG = { aurora: '#070b1a', sakura: '#fff6f8', mochi: '#f3fbf7' };
+  const SKINS = { aurora: 'dark', sakura: 'light', mochi: 'light', sky: 'light', peach: 'light', forest: 'dark', ember: 'dark', carbon: 'dark', deepsea: 'dark' };
+  const SKIN_BG = { aurora: '#070b1a', sakura: '#fff6f8', mochi: '#f3fbf7', sky: '#f1f7ff', peach: '#fff4ef', forest: '#07140f', ember: '#170d0a', carbon: '#000000', deepsea: '#04161b' };
   if (!SKINS[prefs.skin]) prefs.skin = 'none'; else prefs.theme = SKINS[prefs.skin];
   const look = () => (prefs.skin !== 'none' ? prefs.skin : prefs.theme);
   const isDark = () => prefs.theme === 'dark' || (prefs.theme === 'system' && darkMQ.matches);
@@ -310,6 +310,12 @@
     { e: '🌌', l: L('Theme: Midnight Aurora', 'السمة: شفق منتصف الليل'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'aurora'); } },
     { e: '🌸', l: L('Theme: Sakura', 'السمة: ساكورا'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'sakura'); } },
     { e: '🍡', l: L('Theme: Mint Mochi', 'السمة: موتشي النعناع'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'mochi'); } },
+    { e: '🩵', l: L('Theme: Clear Sky', 'السمة: سماء صافية'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'sky'); } },
+    { e: '🍑', l: L('Theme: Peach Fizz', 'السمة: خوخي'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'peach'); } },
+    { e: '🌲', l: L('Theme: Deep Forest', 'السمة: غابة عميقة'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'forest'); } },
+    { e: '🔥', l: L('Theme: Ember', 'السمة: جمر'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'ember'); } },
+    { e: '⬛', l: L('Theme: Carbon', 'السمة: كربوني'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'carbon'); } },
+    { e: '🐚', l: L('Theme: Deep Sea', 'السمة: أعماق البحر'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'deepsea'); } },
     { e: '☀️', l: L('Theme: Light', 'السمة: فاتح'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'light'); } },
     { e: '🌙', l: L('Theme: Dark', 'السمة: داكن'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setPref('look', 'dark'); } },
     { e: '🎨', l: L('Choose a theme…', 'اختيار السمة…'), g: L('Theme', 'سمة'), run: () => { closeOverlay(true); setLookPop(true); } },

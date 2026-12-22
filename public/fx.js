@@ -126,6 +126,16 @@
   }
   tog?.addEventListener('click', () => { setPaused(!paused); OA.sfx('step'); });
 
+  // the Wasl card plays once when it is seen: the request goes out, offers arrive, the best one is marked
+  $$('#featured .mock').filter(m => m.querySelector('.offer')).forEach(m => {
+    const n = m.querySelector('.num'), to = +n.textContent;
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return; io.disconnect(); if (OA.reducedMotion()) return;
+      m.classList.add('play'); n.textContent = 0;
+      for (let i = 1; i <= to; i++) setTimeout(() => { n.textContent = i; }, 500 + i * 350);
+    }, { threshold: .5 }).observe(m);
+  });
+
   /* ───────── 3D hero: lazy, after first paint, only when it can run well ───────── */
   const host = $('#hero3d');
   let hero = null, loading = false;

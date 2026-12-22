@@ -5,7 +5,7 @@ import { useT } from '../i18n';
 interface Props { labelledby: string }
 const { labelledby } = Astro.props;
 const t = useT(Astro.currentLocale);
-const looks = ['light', 'dark', 'system', 'aurora', 'sakura', 'mochi'];
+const looks = ['system', 'light', 'sakura', 'mochi', 'sky', 'peach', 'dark', 'aurora', 'deepsea', 'forest', 'ember', 'carbon'];
 ---
 <div class="looks" role="radiogroup" aria-labelledby={labelledby} data-pref="look">
   {looks.map(v => (

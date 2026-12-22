@@ -12,6 +12,12 @@ const THEMES = [
   { name: 'Midnight Aurora', attrs: { 'data-theme': 'dark', 'data-skin': 'aurora' } },
   { name: 'Sakura', attrs: { 'data-theme': 'light', 'data-skin': 'sakura' } },
   { name: 'Mint Mochi', attrs: { 'data-theme': 'light', 'data-skin': 'mochi' } },
+  { name: 'Clear Sky', attrs: { 'data-theme': 'light', 'data-skin': 'sky' } },
+  { name: 'Peach Fizz', attrs: { 'data-theme': 'light', 'data-skin': 'peach' } },
+  { name: 'Deep Forest', attrs: { 'data-theme': 'dark', 'data-skin': 'forest' } },
+  { name: 'Ember', attrs: { 'data-theme': 'dark', 'data-skin': 'ember' } },
+  { name: 'Carbon', attrs: { 'data-theme': 'dark', 'data-skin': 'carbon' } },
+  { name: 'Deep Sea', attrs: { 'data-theme': 'dark', 'data-skin': 'deepsea' } },
 ];
 const ACCENTS = [null, 'lilac', 'rose', 'ocean', 'mint', 'amber'];
 const TEXT = ['ink', 'ink-2', 'ink-3', 'accent', 'ok', 'warn'];

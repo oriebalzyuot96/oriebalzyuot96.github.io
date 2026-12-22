@@ -40,6 +40,15 @@ const navItems = [
       <div class="look-pop" id="lookPop" role="dialog" aria-labelledby="lookPopT" hidden>
         <div class="lp-head"><h2 id="lookPopT"><Fragment set:html={t('look.t')} /></h2><button class="ibtn sm" type="button" data-close-look aria-label={t('close')}>✕</button></div>
         <LookGrid labelledby="lookPopT" />
+        <h3 class="lp-sub" id="lookPopA"><Fragment set:html={t('d.accent')} /></h3>
+        <div class="swatches" role="radiogroup" aria-labelledby="lookPopA" data-pref="accent">
+        <button class="sw" role="radio" data-v="lavender" aria-label="Lavender" style="background:#6440f5"></button>
+        <button class="sw" role="radio" data-v="lilac" aria-label="Lilac" style="background:#9340c4"></button>
+        <button class="sw" role="radio" data-v="rose" aria-label="Rose" style="background:#bf2869"></button>
+        <button class="sw" role="radio" data-v="ocean" aria-label="Ocean" style="background:#2058d8"></button>
+        <button class="sw" role="radio" data-v="mint" aria-label="Mint" style="background:#0b7559"></button>
+        <button class="sw" role="radio" data-v="amber" aria-label="Amber" style="background:#a64b07"></button>
+        </div>
         <p class="lp-hint"><Fragment set:html={t('look.hint')} /> <kbd>Alt</kbd><kbd>T</kbd></p>
       </div>
       <button class="ibtn" data-open-settings aria-label={t('a11y.aria')} title="Ctrl + ,">

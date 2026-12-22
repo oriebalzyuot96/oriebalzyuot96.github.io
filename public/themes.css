@@ -1,0 +1,55 @@
+/* ==========================================================================
+   More themes · same token set as the skins in fx.css, each with its own light or dark base.
+   A chosen accent palette still layers on top, and high contrast still wins over all of them.
+   ========================================================================== */
+:root[data-skin="sky"]{
+  --bg:#f1f7ff;--bg-2:#e4effd;--surface:#ffffff;--surface-2:#f7fbff;--glass:rgb(250 253 255 / .74);--ink:#0f1c30;--ink-2:#364963;--ink-3:#50627c;--line:#d3e2f5;--line-2:#bcd2ed;
+  --soft:#dceafd;--soft-2:#edf5ff;--pink:#c9d4ff;--mint:#b5ebe6;--butter:#ffeab0;--sky:#bfe0ff;--ok:#0a6a55;--warn:#7d5200;--orb-1:#9cc3ff;--orb-2:#c9d4ff;--orb-3:#2461c8;
+  --shadow:0 18px 40px -24px rgb(27 85 184 / .28);--shadow-lg:0 34px 80px -34px rgb(27 85 184 / .38);color-scheme:light;
+}
+:root[data-skin="sky"]:where(:not([data-accent])){--accent:#1b55b8;--accent-ink:#ffffff;--accent-2:#9cc3ff;--accent-3:#2461c8}
+.lk-prev[data-look="sky"]{--p-bg:#f1f7ff;--p-sf:#ffffff;--p-ac:#1b55b8;--p-a2:#9cc3ff;--p-pk:#c9d4ff;--p-ln:#d3e2f5;--p-tx:#0f1c30}
+:root[data-skin="peach"]{
+  --bg:#fff4ef;--bg-2:#ffe9e0;--surface:#ffffff;--surface-2:#fffaf7;--glass:rgb(255 251 249 / .74);--ink:#2c1610;--ink-2:#5e3c31;--ink-3:#7a5547;--line:#f7dace;--line-2:#efc5b4;
+  --soft:#ffe0d4;--soft-2:#fff0e9;--pink:#ffc0cb;--mint:#c3ecd9;--butter:#ffe2a0;--sky:#d3e3ff;--ok:#0a664c;--warn:#7f4f00;--orb-1:#ffb096;--orb-2:#ffc0cb;--orb-3:#b93d18;
+  --shadow:0 18px 40px -24px rgb(171 52 18 / .28);--shadow-lg:0 34px 80px -34px rgb(171 52 18 / .38);color-scheme:light;
+}
+:root[data-skin="peach"]:where(:not([data-accent])){--accent:#ab3412;--accent-ink:#ffffff;--accent-2:#ffb096;--accent-3:#b93d18}
+.lk-prev[data-look="peach"]{--p-bg:#fff4ef;--p-sf:#ffffff;--p-ac:#ab3412;--p-a2:#ffb096;--p-pk:#ffc0cb;--p-ln:#f7dace;--p-tx:#2c1610}
+:root[data-skin="forest"]{
+  --bg:#07140f;--bg-2:#0b1c15;--surface:#10261d;--surface-2:#143025;--glass:rgb(16 38 29 / .74);--ink:#ecf8f1;--ink-2:#b6d1c3;--ink-3:#8fb0a0;--line:#1f3d30;--line-2:#2b5040;
+  --soft:#173a2b;--soft-2:#0f2a1f;--pink:#e8c37a;--mint:#6fe3b4;--butter:#ffdf8f;--sky:#8fd3e8;--ok:#7fe6b4;--warn:#ffd27a;--orb-1:#2f9e6b;--orb-2:#e8c37a;--orb-3:#a5d86e;
+  --shadow:0 18px 40px -24px rgb(0 0 0 / .8);--shadow-lg:0 34px 80px -34px rgb(0 0 0 / .9);color-scheme:dark;
+}
+:root[data-skin="forest"]:where(:not([data-accent])){--accent:#7ee2a4;--accent-ink:#04140b;--accent-2:#2f9e6b;--accent-3:#a5d86e}
+.lk-prev[data-look="forest"]{--p-bg:#07140f;--p-sf:#10261d;--p-ac:#7ee2a4;--p-a2:#2f9e6b;--p-pk:#e8c37a;--p-ln:#1f3d30;--p-tx:#ecf8f1}
+:root[data-skin="ember"]{
+  --bg:#170d0a;--bg-2:#1f120e;--surface:#2a1914;--surface-2:#33201a;--glass:rgb(42 25 20 / .74);--ink:#fdf1ec;--ink-2:#dcbfb4;--ink-3:#b99689;--line:#43291f;--line-2:#57372b;
+  --soft:#46261a;--soft-2:#301b14;--pink:#ff8fa3;--mint:#8fe0bf;--butter:#ffd98a;--sky:#9cc4ff;--ok:#86e3bd;--warn:#ffd27a;--orb-1:#d8502a;--orb-2:#ff8fa3;--orb-3:#ffb75e;
+  --shadow:0 18px 40px -24px rgb(0 0 0 / .8);--shadow-lg:0 34px 80px -34px rgb(0 0 0 / .9);color-scheme:dark;
+}
+:root[data-skin="ember"]:where(:not([data-accent])){--accent:#ff9d73;--accent-ink:#1d0b04;--accent-2:#d8502a;--accent-3:#ffb75e}
+.lk-prev[data-look="ember"]{--p-bg:#170d0a;--p-sf:#2a1914;--p-ac:#ff9d73;--p-a2:#d8502a;--p-pk:#ff8fa3;--p-ln:#43291f;--p-tx:#fdf1ec}
+:root[data-skin="carbon"]{
+  --bg:#000000;--bg-2:#0a0a0b;--surface:#131315;--surface-2:#1a1a1d;--glass:rgb(19 19 21 / .74);--ink:#f7f7f8;--ink-2:#c6c6cc;--ink-3:#9b9ba4;--line:#2a2a2e;--line-2:#3a3a40;
+  --soft:#262629;--soft-2:#18181a;--pink:#ff9ecb;--mint:#86e8c6;--butter:#ffe08a;--sky:#93c8ff;--ok:#7fe6c4;--warn:#ffd27a;--orb-1:#8a8a94;--orb-2:#ff9ecb;--orb-3:#ffe58a;
+  --shadow:0 18px 40px -24px rgb(0 0 0 / .8);--shadow-lg:0 34px 80px -34px rgb(0 0 0 / .9);color-scheme:dark;
+}
+:root[data-skin="carbon"]:where(:not([data-accent])){--accent:#ffd84d;--accent-ink:#141000;--accent-2:#8a8a94;--accent-3:#ffe58a}
+.lk-prev[data-look="carbon"]{--p-bg:#000000;--p-sf:#131315;--p-ac:#ffd84d;--p-a2:#8a8a94;--p-pk:#ff9ecb;--p-ln:#2a2a2e;--p-tx:#f7f7f8}
+:root[data-skin="deepsea"]{
+  --bg:#04161b;--bg-2:#072026;--surface:#0c2b33;--surface-2:#103640;--glass:rgb(12 43 51 / .74);--ink:#e8f8fa;--ink-2:#afd0d6;--ink-3:#86acb4;--line:#1b434d;--line-2:#275763;
+  --soft:#123f4a;--soft-2:#0b303a;--pink:#ff9f8a;--mint:#7fe6cf;--butter:#ffd98a;--sky:#8ccfff;--ok:#7fe6c4;--warn:#ffd27a;--orb-1:#1f8fa3;--orb-2:#ff9f8a;--orb-3:#8fe3c9;
+  --shadow:0 18px 40px -24px rgb(0 0 0 / .8);--shadow-lg:0 34px 80px -34px rgb(0 0 0 / .9);color-scheme:dark;
+}
+:root[data-skin="deepsea"]:where(:not([data-accent])){--accent:#6fdce8;--accent-ink:#03161a;--accent-2:#1f8fa3;--accent-3:#8fe3c9}
+.lk-prev[data-look="deepsea"]{--p-bg:#04161b;--p-sf:#0c2b33;--p-ac:#6fdce8;--p-a2:#1f8fa3;--p-pk:#ff9f8a;--p-ln:#1b434d;--p-tx:#e8f8fa}
+:root[data-skin="sky"] .pill.soon,:root[data-skin="peach"] .pill.soon{color:#1d4f8f}
+
+/* picker: more themes, plus accent colours in the same place */
+.look-pop{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 110px);overflow:auto;overscroll-behavior:contain}
+.look-pop .looks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lk-name b{font-size:.92rem}.lk-name small{font-size:.8rem}
+.lp-sub{font-size:1rem;font-weight:800;margin:18px 0 10px}
+.lp-hint{font-size:.88rem}
+@media (max-width:560px){.look-pop .looks{grid-template-columns:repeat(2,minmax(0,1fr))}}
