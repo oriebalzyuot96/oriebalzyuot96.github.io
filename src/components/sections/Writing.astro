@@ -9,6 +9,11 @@ const ar = Astro.currentLocale === 'ar';
 const pre = ar ? '/ar' : '';
 const L = (en: string, a: string) => (ar ? a : en);
 const posts = [
+  { href: '/blog/nx-monorepo-web-mobile/', icon: '🗂️', time: L('14 min read', 'قراءة 14 دقيقة'),
+    t: 'One Monorepo for Web and Mobile: Nx, Shared Code, and Renaming a Field Without Breaking Old Apps',
+    p: L('Angular and React Native in one repository: what Nx gives you, when TypeScript paths are enough, what to share, and how to rename an API property when users have not updated the app.',
+         'Angular و React Native في مستودع واحد: ماذا يقدّم Nx، ومتى تكفي مسارات TypeScript، وما الذي نشاركه، وكيف نغيّر اسم خاصية في الـ API دون تعطيل من لم يحدّث التطبيق.'),
+    tags: ['Nx', 'Architecture', 'React Native'] },
   { href: '/blog/micro-frontends-2026/', icon: '🧩', time: L('16 min read', 'قراءة 16 دقيقة'),
     t: 'Micro-Frontends in 2026: When to Split, When to Use Storybook, and When You Just Need a Component Library',
     p: L('A decision guide: Module Federation 2.0, Native Federation, import maps, Web Components and monorepos, a scoring checklist, the real costs, Storybook, and building a component library.',
