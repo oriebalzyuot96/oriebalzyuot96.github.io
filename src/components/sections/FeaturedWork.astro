@@ -1,26 +1,79 @@
 ---
-/* Home: six featured projects (three company, three own). Same card and overlay as /work; ids are prefixed
-   with "f-" so they never clash with the /work anchors. */
+/* Home: eight projects as one list with a large stage beside it. Opening a project shows its picture on the stage.
+   On narrow screens the picture opens inside the list. Ids are prefixed with "f-" so they never clash with /work.
+   Without JavaScript every project is open. */
 import { useT, langOf } from '../../i18n';
-import { buildCards } from '../../data/cards';
-import ProjectCard from '../ProjectCard.astro';
+import { buildCards, type Card } from '../../data/cards';
+import ProjectMedia from '../ProjectMedia.astro';
+import ProjectBody from '../ProjectBody.astro';
 const lang = langOf(Astro.currentLocale);
 const t = useT(Astro.currentLocale);
 const pre = lang === 'ar' ? '/ar' : '';
 const all = buildCards(t, lang === 'ar');
-const order = ['p-wasl', 'p-sba', 'p-seac', 'p-nawa', 'p-calm-plan', 'p-5min-refresh'];
-const featured = order.map(id => all.find(c => c.id === id)!).filter(Boolean);
+const pick = (...ids: string[]) => ids.map(id => all.find(c => c.id === id)).filter((c): c is Card => !!c);
+const groups = [
+  { title: t('feat.co'), items: pick('p-wasl', 'p-sba', 'p-seac', 'p-contracts') },
+  { title: t('feat.own'), items: pick('p-rasmly', 'p-nawa', 'p-calm-plan', 'p-5min-refresh') },
+];
+const firstId = groups[0].items[0].id;
 ---
 <section class="sec" id="featured" aria-labelledby="featT">
   <div class="wrap">
-    <div class="block-head reveal">
+    <div class="block-head">
       <h2 id="featT"><Fragment set:html={t('feat.t')} /></h2>
       <p><Fragment set:html={t('feat.p')} /></p>
     </div>
-    <h3 class="sub-head"><Fragment set:html={t('feat.co')} /></h3>
-    <div class="projects lead">{featured.slice(0, 3).map(c => <ProjectCard card={c} idPrefix="f-" />)}</div>
-    <h3 class="sub-head"><Fragment set:html={t('feat.own')} /></h3>
-    <div class="projects lead flip">{featured.slice(3).map(c => <ProjectCard card={c} idPrefix="f-" />)}</div>
-    <div class="block-foot reveal"><a class="btn primary" href={`${pre}/work/`}><Fragment set:html={t('feat.all').replace('{n}', String(all.length))} /> <span aria-hidden="true" class="flip-rtl">→</span></a></div>
+    <div class="show" data-show>
+      <div class="show-list">
+        {groups.map(g => <>
+          <h3 class="show-group"><Fragment set:html={g.title} /></h3>
+          {g.items.map(c => {
+            const id = c.id.replace(/^p-/, 'f-');
+            return (
+              <article class={c.id === firstId ? 'show-item on' : 'show-item'} id={id}>
+                <h4 class="show-h"><button type="button" aria-expanded={c.id === firstId ? 'true' : 'false'} aria-controls={`${id}-b`}><span class="p-title"><Fragment set:html={c.title} /></span><i aria-hidden="true"></i></button></h4>
+                <div class="show-body" id={`${id}-b`}><div class="show-in">
+                  <div class="show-media"><div class="show-pic"><ProjectMedia card={c} /></div></div>
+                  <div class="org"><span>{c.company ? <><bdi>{c.company.org}</bdi>{c.company.fe && <span class="co-tag"><Fragment set:html={t('lbl.fe')} /></span>}</> : <Fragment set:html={c.org} />}</span><span class={`pill ${c.pill[0]}`}><span class="d"></span><span><Fragment set:html={c.pill[1]} /></span></span></div>
+                  <ProjectBody card={c} id={id} />
+                </div></div>
+              </article>
+            );
+          })}
+        </>)}
+      </div>
+    </div>
+    <div class="block-foot"><a class="btn primary" href={`${pre}/work/`}><Fragment set:html={t('feat.all').replace('{n}', String(all.length))} /> <span aria-hidden="true" class="flip-rtl">→</span></a></div>
   </div>
 </section>
+<script>
+  for (const show of document.querySelectorAll<HTMLElement>('[data-show]')) {
+    const items = [...show.querySelectorAll<HTMLElement>('.show-item')];
+    const wide = matchMedia('(min-width: 961px)');
+    const open = (item: HTMLElement, on = true) => items.forEach(i => {
+      const now = i === item && on;
+      i.classList.toggle('on', now);
+      i.querySelector('.show-h button')!.setAttribute('aria-expanded', String(now));
+      if (!now) i.querySelector('video')?.pause();
+    });
+    show.addEventListener('click', e => {
+      const button = (e.target as Element).closest('.show-h button');
+      if (!button) return;
+      const item = button.closest<HTMLElement>('.show-item')!, was = item.classList.contains('on');
+      // The stage always shows something. On a phone an open project can be folded away again.
+      if (was && wide.matches) return;
+      open(item, !was);
+      if (!wide.matches && !was) setTimeout(() => { const top = item.getBoundingClientRect().top; if (top < 80) scrollBy({ top: top - 90 }); }, 320);
+    });
+    show.addEventListener('keydown', e => {
+      const step = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0, button = (e.target as Element).closest('.show-h button');
+      if (!step || !button) return;
+      const next = items[items.indexOf(button.closest<HTMLElement>('.show-item')!) + step];
+      if (next) { e.preventDefault(); next.querySelector<HTMLElement>('.show-h button')!.focus(); }
+    });
+    // The site can switch pages from links like /#f-rasmly
+    const fromHash = () => { const i = items.find(x => '#' + x.id === location.hash); if (i) open(i); };
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+</script>

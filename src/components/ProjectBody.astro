@@ -1,0 +1,35 @@
+---
+/* Summary, tags and actions. The full description, highlights, links and case study stay hidden here
+   and open in the shared overlay (app.js → openCase). */
+import { useT } from '../i18n';
+import type { Card } from '../data/cards';
+interface Props { card: Card; id: string }
+const { card, id } = Astro.props;
+const t = useT(Astro.currentLocale);
+const firstAction = card.actions[0];
+const detailLabel = card.caseStudy ? t('btn.case') : t('btn.details');
+---
+<p class="p-sum"><Fragment set:html={card.summary} /></p>
+<div class="tags">{card.tags.map(g => <span class="tag" dir="auto">{g}</span>)}</div>
+<div class="p-actions">
+  <button type="button" class={card.caseStudy ? 'btn primary' : 'btn ghost'} data-case={id} aria-haspopup="dialog"><Fragment set:html={detailLabel} /></button>
+  {firstAction && (firstAction.kind === 'shots'
+    ? <button type="button" class="btn" data-shots><Fragment set:html={firstAction.html} /></button>
+    : <a class={card.caseStudy ? 'btn' : 'btn primary'} href={firstAction.href} target="_blank" rel="noopener"><Fragment set:html={firstAction.html} /></a>)}
+</div>
+<div class="p-detail" hidden>
+  {card.altName && <div class="alt-name ar-text">{card.altName}</div>}
+  {card.desc && <p class="p-desc"><Fragment set:html={card.desc} /></p>}
+  <ul class="hl">{card.hl.map(h => <li><Fragment set:html={h} /></li>)}</ul>
+  {card.float && <span class="float"><Fragment set:html={card.float} /></span>}
+  <div class="p-links">{card.actions.map(a => a.kind === 'link'
+    ? <a class={a.primary ? 'btn primary' : 'btn'} href={a.href} target="_blank" rel="noopener"><Fragment set:html={a.html} /></a>
+    : <button type="button" class="btn" data-shots><Fragment set:html={a.html} /></button>)}</div>
+</div>
+{card.caseStudy && (
+  <div class="case">
+    <section><h4>🎯 <span><Fragment set:html={t('cs.c')} /></span></h4><p><Fragment set:html={card.caseStudy.c} /></p></section>
+    <section><h4>🛠 <span><Fragment set:html={t('cs.a')} /></span></h4><ul>{card.caseStudy.a.map(x => <li><Fragment set:html={x} /></li>)}</ul></section>
+    <section><h4>🌱 <span><Fragment set:html={t('cs.r')} /></span></h4><p><Fragment set:html={card.caseStudy.r} /></p></section>
+  </div>
+)}

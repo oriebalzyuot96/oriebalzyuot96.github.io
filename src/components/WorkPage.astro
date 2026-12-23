@@ -22,7 +22,7 @@ const tabs = [
 ];
 ---
 <Base title={meta.title} description={meta.description} schema={pageSchema('work', lang)}>
-  <PageHead kicker={t('work.k')} title={t('work.t')} lede={t('work.p').replace('{n}', String(cards.length))} crumb={t('work.t')} />
+  <PageHead title={t('work.t')} lede={t('work.p').replace('{n}', String(cards.length))} crumb={t('work.t')} />
   <Tabs tabs={tabs} label={t('work.tabs')} />
 
   <TabPanel id="company" first>
@@ -31,9 +31,9 @@ const tabs = [
         <div class="block-head"><h2 id="coT"><Fragment set:html={t('pj.co.t')} /></h2><p><Fragment set:html={t('pj.co.p')} /></p></div>
         <div class="filters" role="group" aria-label={t('pj.filter')}>
           <button class="chip" aria-pressed="true" data-f="all"><span><Fragment set:html={t('f.all')} /></span> <span class="c" data-n="all"></span></button>
-          <button class="chip" aria-pressed="false" data-f="gov">🏛 <span><Fragment set:html={t('f.gov')} /></span> <span class="c" data-n="gov"></span></button>
-          <button class="chip" aria-pressed="false" data-f="fin">💸 <span><Fragment set:html={t('f.fin')} /></span> <span class="c" data-n="fin"></span></button>
-          <button class="chip" aria-pressed="false" data-f="saas">🏢 <span><Fragment set:html={t('f.saas')} /></span> <span class="c" data-n="saas"></span></button>
+          <button class="chip" aria-pressed="false" data-f="gov"><span><Fragment set:html={t('f.gov')} /></span> <span class="c" data-n="gov"></span></button>
+          <button class="chip" aria-pressed="false" data-f="fin"><span><Fragment set:html={t('f.fin')} /></span> <span class="c" data-n="fin"></span></button>
+          <button class="chip" aria-pressed="false" data-f="saas"><span><Fragment set:html={t('f.saas')} /></span> <span class="c" data-n="saas"></span></button>
         </div>
         <p class="sr" data-pj-live aria-live="polite" aria-atomic="true"></p>
         <div class="projects">{company.map(c => <ProjectCard card={c} />)}</div>

@@ -9,8 +9,6 @@ const pre = lang === 'ar' ? '/ar' : '';
 ---
 <Base title={L(HIRE_INDEX.metaTitle)} description={L(HIRE_INDEX.metaDesc)}>
   <section class="hero hire-hero">
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="grid-dots" aria-hidden="true"></div>
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href={`${pre}/`}>{L(UI.crumbHome)}</a><span aria-hidden="true">›</span><span aria-current="page">{L(UI.crumbHire)}</span></nav>
       <div class="hire-head">
@@ -23,7 +21,7 @@ const pre = lang === 'ar' ? '/ar' : '';
       <div class="svc-grid" style="margin-top:44px">
         {REGIONS.map(r => (
           <a class="card svc spot region" href={`${pre}/hire/${r.slug}/`}>
-            <span class="ico">{r.flag}</span><h2>{L(regionName[r.slug])}</h2><p>{L(r.lede)}</p><span class="go">{L(UI.work) === 'See my work' ? 'Read more →' : 'اقرأ المزيد ←'}</span>
+            <h2>{L(regionName[r.slug])}</h2><p>{L(r.lede)}</p><span class="go">{L(UI.work) === 'See my work' ? 'Read more →' : 'اقرأ المزيد ←'}</span>
           </a>
         ))}
       </div>

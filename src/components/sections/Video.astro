@@ -4,7 +4,7 @@ const t = useT(Astro.currentLocale);
 ---
 <section class="sec alt" id="intro" aria-labelledby="introT">
   <div class="wrap">
-    <div class="sec-title reveal"><span class="kicker"><Fragment set:html={t('vid.k')} /></span><h2 id="introT"><Fragment set:html={t('vid.t')} /></h2><p><Fragment set:html={t('vid.p')} /></p></div>
+    <div class="sec-title reveal"><h2 id="introT"><Fragment set:html={t('vid.t')} /></h2><p><Fragment set:html={t('vid.p')} /></p></div>
     <div class="player card reveal">
       <video id="introVideo" controls playsinline preload="metadata" poster="/assets/intro-poster.jpg" width="1280" height="720">
         <source src="/assets/orieb-intro.webm?v=6" type="video/webm">

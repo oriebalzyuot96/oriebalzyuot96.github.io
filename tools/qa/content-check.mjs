@@ -59,8 +59,8 @@ function inventory(dir) {
     for (const e of doc.querySelectorAll('.c-card small, .c-card span')) add(lang, 'contact', norm(e.textContent));
     for (const e of doc.querySelectorAll('.arch li, .arch .url')) add(lang, 'archive', norm(e.textContent));
     for (const e of doc.querySelectorAll('.info .item b, .info .item .sub, .principle h4, .principle p')) add(lang, 'aboutFacts', norm(e.textContent));
-    for (const e of doc.querySelectorAll('.logos .track > span:not([aria-hidden])')) add(lang, 'logos', norm(e.textContent));
-    for (const e of doc.querySelectorAll('.wr h3')) add(lang, 'articleTitles', norm(e.textContent));
+    for (const e of doc.querySelectorAll('.logos .track > span:not([aria-hidden]), .names li')) add(lang, 'logos', norm(e.textContent));
+    for (const e of doc.querySelectorAll('.wr h3, .wr-list h3')) add(lang, 'articleTitles', norm(e.textContent));
     for (const e of doc.querySelectorAll('.faq summary')) add(lang, 'faq', norm(e.textContent));
   }
   return inv;

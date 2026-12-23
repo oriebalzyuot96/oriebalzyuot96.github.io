@@ -1,0 +1,30 @@
+---
+/* A project's picture: screenshot, labelled illustration or demo video. */
+import { useT } from '../i18n';
+import type { Card } from '../data/cards';
+interface Props { card: Card }
+const { card } = Astro.props;
+const t = useT(Astro.currentLocale);
+const m = card.media;
+---
+{m.kind === 'img' && (
+  <figure class="frame tilt" data-full={m.src} tabindex="0" role="button" aria-label={t('zoom.aria')}>
+    <div class="bar"><i></i><i></i><i></i><span>{m.bar}</span></div>
+    <img src={m.src} alt={card.mediaAlt} loading="lazy" width={m.w} height={m.h} style={m.pos ? `object-position:${m.pos}` : undefined} />
+    <span class="zoom"><Fragment set:html={t('zoom')} /></span>
+  </figure>
+)}
+{m.kind === 'mock' && (
+  <div class="frame tilt"><div class="bar"><i></i><i></i><i></i><span>{m.bar}</span></div>
+    <div class="mock" aria-hidden="true" set:html={m.html}></div>
+    <span class="illus-note"><Fragment set:html={t('illus')} /></span>
+  </div>
+)}
+{m.kind === 'video' && (
+  <div class="frame"><div class="bar"><i></i><i></i><i></i><span>{m.bar}</span></div>
+    <video controls playsinline preload="metadata" poster={m.poster} width="1280" height="720" aria-label={m.alt}>
+      <source src={`/assets/videos/${m.video}.webm`} type="video/webm" />
+      <source src={`/assets/videos/${m.video}.mp4`} type="video/mp4" />
+    </video>
+  </div>
+)}

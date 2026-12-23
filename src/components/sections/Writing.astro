@@ -1,7 +1,6 @@
 ---
 /* Articles written by Orieb (hosted on the portfolio, imported to Medium). */
 import { useT } from '../../i18n';
-import Reveal from '../react/Reveal.tsx';
 interface Props { limit?: number; page?: boolean }
 const { limit, page = false } = Astro.props;
 const t = useT(Astro.currentLocale);
@@ -9,47 +8,47 @@ const ar = Astro.currentLocale === 'ar';
 const pre = ar ? '/ar' : '';
 const L = (en: string, a: string) => (ar ? a : en);
 const posts = [
-  { href: '/blog/nx-monorepo-web-mobile/', icon: '🗂️', time: L('14 min read', 'قراءة 14 دقيقة'),
+  { href: '/blog/nx-monorepo-web-mobile/', time: L('14 min read', 'قراءة 14 دقيقة'),
     t: 'One Monorepo for Web and Mobile: Nx, Shared Code, and Renaming a Field Without Breaking Old Apps',
     p: L('Angular and React Native in one repository: what Nx gives you, when TypeScript paths are enough, what to share, and how to rename an API property when users have not updated the app.',
          'Angular و React Native في مستودع واحد: ماذا يقدّم Nx، ومتى تكفي مسارات TypeScript، وما الذي نشاركه، وكيف نغيّر اسم خاصية في الـ API دون تعطيل من لم يحدّث التطبيق.'),
     tags: ['Nx', 'Architecture', 'React Native'] },
-  { href: '/blog/micro-frontends-2026/', icon: '🧩', time: L('16 min read', 'قراءة 16 دقيقة'),
+  { href: '/blog/micro-frontends-2026/', time: L('16 min read', 'قراءة 16 دقيقة'),
     t: 'Micro-Frontends in 2026: When to Split, When to Use Storybook, and When You Just Need a Component Library',
     p: L('A decision guide: Module Federation 2.0, Native Federation, import maps, Web Components and monorepos, a scoring checklist, the real costs, Storybook, and building a component library.',
          'دليل لاتخاذ القرار: Module Federation 2.0 و Native Federation و import maps و Web Components والمستودعات الموحّدة، مع قائمة تقييم، والتكاليف الحقيقية، و Storybook، وبناء مكتبة مكوّنات.'),
     tags: ['Micro-Frontends', 'Storybook', 'Design Systems'] },
-  { href: '/blog/front-end-security-2026/', icon: '🔐', time: L('15 min read', 'قراءة 15 دقيقة'),
+  { href: '/blog/front-end-security-2026/', time: L('15 min read', 'قراءة 15 دقيقة'),
     t: 'Front-End Security in 2026: Cookies, Tokens, CAPTCHA and the Things We Get Wrong',
     p: L('HttpOnly cookies vs localStorage, CSRF, CSP and Trusted Types, SRI, route-param encryption, login hardening, and a checklist for building your own CAPTCHA.',
          'الكوكيز HttpOnly مقابل localStorage، وهجمات CSRF، وسياسة CSP و Trusted Types، وتشفير معاملات المسار، وتقوية تسجيل الدخول، وقائمة تحقق لبناء CAPTCHA خاص بك.'),
     tags: ['Security', 'Cookies', 'CAPTCHA'] },
-  { href: '/blog/accessibility-that-ships/', icon: '♿', time: L('13 min read', 'قراءة 13 دقيقة'),
+  { href: '/blog/accessibility-that-ships/', time: L('13 min read', 'قراءة 13 دقيقة'),
     t: 'Accessibility That Ships: A Senior Front-End Checklist',
     p: L('WCAG 2.2 in practice: semantics, focus, keyboard patterns, an accessible custom select, live regions, contrast modes, and Arabic RTL. With live demos.',
          'معايير WCAG 2.2 عمليًا: البنية الدلالية، والتركيز، وأنماط لوحة المفاتيح، وقائمة اختيار مخصّصة سهلة الوصول، وأوضاع التباين، والعربية من اليمين لليسار. مع عروض تفاعلية.'),
     tags: ['Accessibility', 'WCAG 2.2', 'RTL'] },
-  { href: '/blog/theming-done-right/', icon: '🌗', time: L('12 min read', 'قراءة 12 دقيقة'),
+  { href: '/blog/theming-done-right/', time: L('12 min read', 'قراءة 12 دقيقة'),
     t: 'Theming Done Right: Light, Dark, Brand Palettes and User Preferences',
     p: L('Token tiers, system mode with a user override, no flash of the wrong theme, contrast-safe palettes from one seed colour, and a View Transitions circle reveal.',
          'مستويات الرموز، ووضع النظام مع اختيار المستخدم، ومنع وميض الثيم الخاطئ، ولوحات ألوان آمنة التباين من لون واحد، وانتقال دائري بواجهة View Transitions.'),
     tags: ['Design Systems', 'Dark Mode', 'CSS'] },
-  { href: '/blog/scss-in-2026/', icon: '🎨', time: L('12 min read', 'قراءة 12 دقيقة'),
+  { href: '/blog/scss-in-2026/', time: L('12 min read', 'قراءة 12 دقيقة'),
     t: 'The Best Way to Write SCSS in 2026',
     p: L('@use and @forward, tokens as custom properties, cascade layers, logical properties, container queries, :has(), and when Sass still earns its place.',
          'استخدام @use و @forward، والرموز كمتغيرات CSS، وطبقات @layer، والخصائص المنطقية، واستعلامات الحاوية، و :has()، ومتى يبقى Sass مفيدًا.'),
     tags: ['SCSS', 'CSS', 'Architecture'] },
-  { href: '/blog/go-for-frontend-tooling/', icon: '🐹', time: L('9 min read', 'قراءة 9 دقائق'),
+  { href: '/blog/go-for-frontend-tooling/', time: L('9 min read', 'قراءة 9 دقائق'),
     t: 'Why I Wrote Two of My Dev Tools in Go (and Kept the Rest in Node)',
     p: L('A front-end engineer\'s honest take on Go for developer tooling: real code from a Go scanner, measured sizes and start-up times against Node, what Go did not win, and the two questions I ask before choosing.',
          'نظرة مهندسة واجهات على Go لأدوات المطورين: كود حقيقي من فاحص بـ Go، وأحجام وأزمنة إقلاع مقاسة مقابل Node، وين Go ما فازت، والسؤالين اللي بسألهم قبل الاختيار.'),
     tags: ['Go', 'Node.js', 'CLI'] },
-  { href: '/blog/ai-engineering-cursor-claude/', icon: '🤖', time: L('10 min read', 'قراءة 10 دقائق'),
+  { href: '/blog/ai-engineering-cursor-claude/', time: L('10 min read', 'قراءة 10 دقائق'),
     t: 'Rules, Skills and Guardrails: How I Engineer with Cursor and Claude Code',
     p: L('The AI-assisted engineering system behind my production apps: 176 scoped rules, Claude skills, sync scripts and checks that turn rules into build failures.',
          'نظام الهندسة بمساعدة الذكاء الاصطناعي في تطبيقاتي: 176 قاعدة، ومهارات Claude، وسكربتات مزامنة، وفحوصات تحوّل القواعد إلى أخطاء بناء.'),
     tags: ['AI', 'Cursor', 'Claude Code'] },
-  { href: '/blog/angular-to-react-native/', icon: '📱', time: L('12 min read', 'قراءة 12 دقيقة'),
+  { href: '/blog/angular-to-react-native/', time: L('12 min read', 'قراءة 12 دقيقة'),
     t: 'From Angular to React Native Without a Rewrite: A Senior Playbook',
     p: L('How to port a production Angular app to React Native (Expo): a tiny DI and signals layer, mirrored structure, synced i18n and tokens, and Arabic RTL done right.',
          'كيف تنقل تطبيق Angular إلى React Native دون إعادة كتابة: طبقة صغيرة للحقن و Signals، وبنية متطابقة، ومزامنة الترجمات والرموز، ودعم العربية بشكل صحيح.'),
@@ -57,44 +56,22 @@ const posts = [
 ];
 const shown = limit ? posts.slice(0, limit) : posts;
 ---
-<section class="sec" id="writing" aria-labelledby="writingT">
+<section class={page ? "sec all" : "sec"} id="writing" aria-labelledby="writingT">
   <div class="wrap">
     {!page && (
       <div class="block-head reveal">
-        <span class="kicker"><Fragment set:html={t('wr.k')} /></span>
         <h2 id="writingT"><Fragment set:html={t('wr.latest')} /></h2>
         <p><Fragment set:html={t('wr.p')} /></p>
       </div>
     )}
     {page && <h2 id="writingT" class="sr"><Fragment set:html={t('wr.all').replace('{n}', String(posts.length))} /></h2>}
-    <div class="wr-grid">
-      {shown.map((x, i) => (
-        <Reveal client:visible delay={i * 0.08}>
-        <a class="card wr spot" href={x.href} lang="en">
-          <span class="wr-ico" aria-hidden="true">{x.icon}</span>
-          <span class="wr-meta" lang={ar ? 'ar' : 'en'}>{x.time}</span>
-          <h3 dir="ltr">{x.t}</h3>
-          <p lang={ar ? 'ar' : 'en'} dir={ar ? 'rtl' : 'ltr'}>{x.p}</p>
-          <span class="wr-tags">{x.tags.map(g => <span class="tag">{g}</span>)}</span>
-          <span class="wr-go" lang={ar ? 'ar' : 'en'}><Fragment set:html={t('wr.read')} /></span>
-        </a>
-      </Reveal>
-      ))}
-    </div>
+    <ul class="wr-list">{shown.map(x => (
+      <li><a href={x.href}>
+        <h3 lang="en" dir="ltr">{x.t}</h3>
+        <span class="wr-when">{x.time}</span>
+        <div class="wr-about"><p>{x.p}</p>{page && <span class="wr-tags">{x.tags.map(g => <span class="tag" lang="en">{g}</span>)}</span>}</div>
+      </a></li>
+    ))}</ul>
     {!page && <div class="block-foot reveal"><a class="btn" href={`${pre}/writing/`}><Fragment set:html={t('wr.all').replace('{n}', String(posts.length))} /> <span aria-hidden="true" class="flip-rtl">→</span></a></div>}
   </div>
 </section>
-<style>
-  .wr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .wr{display:flex;flex-direction:column;gap:10px;padding:26px;text-decoration:none;color:inherit}
-  .wr-ico{font-size:30px}
-  .wr-meta{font-size:.85rem;color:var(--ink-3);font-weight:600}
-  .wr h3{margin:0;font-size:1.18rem;line-height:1.3;letter-spacing:-.01em}
-  [dir="rtl"] .wr h3{text-align:right}
-  .wr p{margin:0;color:var(--ink-2)}
-  .wr-tags{display:flex;flex-wrap:wrap;gap:6px}
-  .wr-go{margin-top:auto;font-weight:800;color:var(--accent)}
-  .wr:hover .wr-go{text-decoration:underline}
-  @media (max-width:1060px){.wr-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:680px){.wr-grid{grid-template-columns:1fr}}
-</style>

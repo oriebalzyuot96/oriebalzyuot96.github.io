@@ -23,7 +23,7 @@ const profiles = [
         <div class="c-way"><small>WhatsApp</small><a class="ltr" href="https://wa.me/962775853203" target="_blank" rel="noopener">+962 77585 3203</a><button class="copy" data-copy="+962775853203"><Fragment set:html={t('copy')} /></button></div>
       </div>
       <ul class="c-links">{profiles.map(([name, href]) => <li><a href={href} target="_blank" rel="noopener">{name} <span aria-hidden="true">↗</span></a></li>)}</ul>
-      <div class="avail"><span><Fragment set:html={t('av.1')} /></span><span><Fragment set:html={t('av.2')} /></span><span><Fragment set:html={t('av.3')} /></span><span><Fragment set:html={t('av.4')} /></span><span><Fragment set:html={t('av.5')} /></span></div>
+      <ul class="avail">{[1, 2, 3, 4, 5].map(i => <li>{t(`av.${i}`).replace(/^[^\p{L}]+/u, '')}</li>)}</ul>
     </div>
   </div>
 </section>

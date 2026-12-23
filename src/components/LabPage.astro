@@ -19,7 +19,7 @@ const tabs = [
 ];
 ---
 <Base title={meta.title} description={meta.description} schema={pageSchema('lab', lang)}>
-  <PageHead kicker={t('lab.k')} title={t('lab.t')} lede={t('lab.p')} crumb={meta.name} />
+  <PageHead title={t('lab.t')} lede={t('lab.p')} crumb={meta.name} />
   <Tabs tabs={tabs} label={t('lab.tabs')} />
   <TabPanel id="uikit" first><UiKit /></TabPanel>
   <TabPanel id="playgrounds"><Playgrounds /></TabPanel>

@@ -23,8 +23,6 @@ const others = REGIONS.filter(r => r.slug !== region.slug);
 ---
 <Base title={L(region.metaTitle)} description={L(region.metaDesc)} schema={schema}>
   <section class="hero hire-hero">
-    <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="grid-dots" aria-hidden="true"></div>
     <div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><a href={`${pre}/`}>{L(UI.crumbHome)}</a><span aria-hidden="true">›</span><a href={`${pre}/hire/`}>{L(UI.crumbHire)}</a><span aria-hidden="true">›</span><span aria-current="page">{L(regionName[region.slug])}</span></nav>
       <div class="hire-head">
@@ -34,9 +32,9 @@ const others = REGIONS.filter(r => r.slug !== region.slug);
           <h1>{L(region.h1)}</h1>
           <p class="lede">{L(region.lede)}</p>
           <div class="cta">
-            <a class="btn primary" href={`mailto:alzuotorieb9999@gmail.com?subject=${encodeURIComponent('Hiring: ' + regionName[region.slug].en)}`}>✉️ {L(UI.cta)}</a>
-            <a class="btn" href="https://wa.me/962775853203" target="_blank" rel="noopener">💬 {L(UI.wa)}</a>
-            <a class="btn" href="/Orieb-Alzyuot-CV.pdf" target="_blank" rel="noopener">⬇ {L(UI.cv)}</a>
+            <a class="btn primary" href={`mailto:alzuotorieb9999@gmail.com?subject=${encodeURIComponent('Hiring: ' + regionName[region.slug].en)}`}>{L(UI.cta)}</a>
+            <a class="btn" href="https://wa.me/962775853203" target="_blank" rel="noopener">{L(UI.wa)}</a>
+            <a class="btn" href="/Orieb-Alzyuot-CV.pdf" target="_blank" rel="noopener">{L(UI.cv)}</a>
           </div>
         </div>
       </div>
@@ -45,7 +43,7 @@ const others = REGIONS.filter(r => r.slug !== region.slug);
 
   <section class="sec alt">
     <div class="wrap">
-      <div class="sec-title"><span class="kicker">{L(UI.kicker)}</span><h2>{L(UI.why)}</h2></div>
+      <div class="sec-title"><h2>{L(UI.why)}</h2></div>
       <div class="svc-grid three">
         {region.why.map(w => <article class="card svc spot"><span class="ico">{w.icon}</span><h3>{L(w.title)}</h3><p>{L(w.text)}</p></article>)}
       </div>
@@ -73,7 +71,7 @@ const others = REGIONS.filter(r => r.slug !== region.slug);
       </div>
       <div class="cta" style="margin-top:36px">
         <a class="btn primary" href={`${pre}/work/`}>{L(UI.work)} →</a>
-        {others.map(o => <a class="btn" href={`${pre}/hire/${o.slug}/`}><span class="code">{o.flag}</span> {L(regionName[o.slug])}</a>)}
+        {others.map(o => <a class="btn" href={`${pre}/hire/${o.slug}/`}>{L(regionName[o.slug])}</a>)}
       </div>
     </div>
   </section>

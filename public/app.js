@@ -229,7 +229,7 @@
     openOverlay('modal', modal, $('[data-close]', sheet));
   }
   // "View screenshots" buttons open the card's screenshot
-  document.addEventListener('click', e => { const b = e.target.closest('[data-shots]'); if (!b) return; const f = $('.frame[data-full]', b.closest('.proj')); if (f) openImage(f); });
+  document.addEventListener('click', e => { const b = e.target.closest('[data-shots]'); if (!b) return; const f = $('.frame[data-full]', b.closest('.proj, .show-item')); if (f) openImage(f); });
   function openImage(fig) {
     const img = $('img', fig);
     modal.classList.add('image');

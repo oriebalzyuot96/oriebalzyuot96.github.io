@@ -20,13 +20,13 @@ const altHref = lang === 'ar' ? Astro.url.pathname.replace(/^\/ar(\/|$)/, '/') :
       <div class="ft-brand">
         <img src="/assets/orieb-face.jpg" alt="" width="72" height="72">
         <div>
-          <b>Orieb Alzyuot <span class="ar-text">· عريب الزيوت</span></b>
+          <b>Orieb Alzyuot <span aria-hidden="true">·</span> <span class="ar-text">عريب الزيوت</span></b>
           <p>{T.tag}</p>
           <span class="ft-avail"><i></i>{T.avail}</span>
         </div>
         <div class="ft-cta">
-          <a class="btn primary" href="mailto:alzuotorieb9999@gmail.com">✉️ {T.email}</a>
-          <a class="btn" href="/Orieb-Alzyuot-CV.pdf" target="_blank" rel="noopener">⬇ {T.cv}</a>
+          <a class="btn primary" href="mailto:alzuotorieb9999@gmail.com">{T.email}</a>
+          <a class="btn" href="/Orieb-Alzyuot-CV.pdf" target="_blank" rel="noopener">{T.cv}</a>
         </div>
       </div>
       <nav class="ft-cols" aria-label={lang === 'ar' ? 'تذييل الموقع' : 'Footer'}>
@@ -50,9 +50,9 @@ const altHref = lang === 'ar' ? Astro.url.pathname.replace(/^\/ar(\/|$)/, '/') :
     <div class="ft-sign" aria-hidden="true">Orieb<span>.</span></div>
     <div class="ft-bar">
       <span>© 2026 Orieb Alzyuot. {T.rights}</span>
-      <span class="ft-time">🕒 {T.local} <b class="ltr" data-clock>--:--</b></span>
+      <span class="ft-time">{T.local} <b class="ltr" data-clock>--:--</b></span>
       <span>{T.made}</span>
-      <a href={altHref} lang={lang === 'ar' ? 'en' : 'ar'}>🌐 {T.other}</a>
+      <a href={altHref} lang={lang === 'ar' ? 'en' : 'ar'}>{T.other}</a>
     </div>
   </div>
 </footer>

@@ -51,7 +51,7 @@ const groups = [
 ---
 <section class="sec" id="oss-sec" aria-labelledby="ossT">
   <div class="wrap">
-    <div class="sec-title reveal"><span class="kicker"><Fragment set:html={t('os.k')} /></span><h2 id="ossT"><Fragment set:html={t('os.t')} /></h2><p><Fragment set:html={t('os.p')} /></p></div>
+    <div class="sec-title reveal"><h2 id="ossT"><Fragment set:html={t('os.t')} /></h2><p><Fragment set:html={t('os.p')} /></p></div>
     {groups.map(g => (
       <div class="oss-group" aria-labelledby={g.id}>
         <h3 class="oss-h" id={g.id}><Fragment set:html={t(g.title)} /><small><Fragment set:html={t(g.sub)} /></small></h3>

@@ -4,7 +4,7 @@ const t = useT(Astro.currentLocale);
 ---
 <section class="sec" id="about" aria-labelledby="aboutT">
   <div class="wrap">
-    <div class="sec-title reveal"><span class="kicker"><Fragment set:html={t('about.k')} /></span><h2 id="aboutT"><Fragment set:html={t('about.t')} /></h2></div>
+    <div class="sec-title reveal"><h2 id="aboutT"><Fragment set:html={t('about.t')} /></h2></div>
     <div class="about">
       <article class="card intro spot reveal">
         <div class="pic"><img src="/assets/orieb.jpg" alt={t('photo.alt')} loading="lazy"><span class="badge"><Fragment set:html={t('about.badge')} /></span></div>

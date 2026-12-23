@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Design v5 · loaded last. One opening with the desk in view, one project list with a stage,
+   flat colour, and a strong close. Only the existing tokens are used, so every theme,
+   accent and contrast mode keeps working.
+   ========================================================================== */
+:root{--display:"Readex Pro",var(--font);--wide:1240px;--r-l:32px}
+:root[data-readable="on"]{--display:var(--font)}
+.wrap{max-width:var(--wide)}
+h1,h2,.show-h button,.proof-n,.xp-co,.lib-count{font-family:var(--display)}
+
+/* flat buttons and headings */
+.btn.primary{background:var(--accent);box-shadow:none}
+.btn.primary::after{display:none}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,var(--ink));box-shadow:none}
+.block-head h2{font-weight:600;letter-spacing:-.035em;line-height:1.1}
+.block-head p{max-width:58ch}
+section.sec{padding:clamp(56px,7vw,96px) 0}
+
+/* ───────── opening ───────── */
+.hero{padding:clamp(28px,3.4vw,44px) 0 0}
+.hero-head{max-width:none;text-align:start;display:grid;gap:14px clamp(32px,5vw,80px)}
+.hero .hello{justify-self:start;padding:0;background:none;border:0;box-shadow:none;font-size:1rem}
+:root[dir="rtl"] .hero .hello{padding:0}
+.hero h1{font-size:clamp(2.6rem,5.5vw,4.7rem);font-weight:600;line-height:1.06;letter-spacing:-.045em;margin:0;text-shadow:none;text-wrap:initial}
+:root[lang="ar"] .hero h1{line-height:1.3;font-size:clamp(2.4rem,5vw,4.2rem)}
+.hero h1 .rot .w{background:none;-webkit-text-fill-color:currentColor;color:var(--accent);animation:none}
+.hero .lede{margin:0;max-width:46ch;text-shadow:none;font-size:1.12rem;line-height:1.65}
+.hero .cta{justify-content:flex-start;margin-top:22px;gap:10px}
+.hero .cta .btn{min-height:50px;padding-inline:22px}
+@media (min-width:1000px){
+  .hero-head{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end}
+  .hero .hello{grid-column:1/-1}
+}
+/* the desk stands on a flat stage, and its objects reach above it */
+.studio{height:clamp(330px,41vw,540px);margin:clamp(4px,1vw,14px) 0 0;isolation:isolate}
+.studio::before{content:"";position:absolute;z-index:-1;inset:24% 0 0;border-radius:var(--r-l);background:var(--soft)}
+.studio .fx-toggle{position:absolute;top:auto;bottom:16px;inset-inline:auto 16px;z-index:2}
+@media (max-width:640px){.studio .fx-toggle{bottom:10px;inset-inline-end:10px}}
+
+/* ───────── facts and platforms ───────── */
+.proof{padding:clamp(28px,4vw,48px) 0 0}
+.proof-n{font-weight:600;color:var(--ink);letter-spacing:-.03em}
+.names{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 32px;align-items:baseline;padding-block:26px 0}
+.names p{font-weight:600;color:var(--ink-2)}
+.names ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 26px;font-weight:700;font-size:1.05rem}
+@media (max-width:760px){.names{grid-template-columns:minmax(0,1fr)}.names ul{gap:2px 18px}}
+
+/* ───────── featured work: a list and its stage ───────── */
+.show{position:relative}
+.show-group{font:600 1rem/1.4 var(--font);color:var(--ink-2);margin:0;padding:0 0 10px;border-bottom:2px solid var(--ink)}
+:root[lang="ar"] .show-group{font-family:var(--font-ar)}
+.show-item~.show-group{margin-top:34px}
+.show-item{border-bottom:1px solid var(--line-2)}
+.show-h{margin:0;font:inherit}
+.show-h button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;min-height:62px;padding:10px 0;border:0;background:none;color:var(--ink-2);font-size:clamp(1.12rem,1.55vw,1.32rem);font-weight:500;line-height:1.3;letter-spacing:-.02em;text-align:start;cursor:pointer;transition:color .2s}
+.show-h button:hover{color:var(--accent)}
+.show-h button:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:10px}
+.show-h .p-title{margin:0;font:inherit;letter-spacing:inherit}
+.show-h i{position:relative;flex:none;width:18px;height:18px}
+.show-h i::before,.show-h i::after{content:"";position:absolute;inset:8px 0;background:currentColor;border-radius:2px;transition:transform .3s}
+.show-h i::after{transform:rotate(90deg)}
+.show-item.on .show-h i::after{transform:none}
+.show-item.on .show-h button{color:var(--ink);font-weight:600}
+.show-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .32s cubic-bezier(.2,.8,.2,1),visibility .32s}
+.show-in{min-height:0;overflow:hidden}
+.show-item.on .show-body,.no-js .show-body{grid-template-rows:1fr;visibility:visible}
+.show-item .org{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:.95rem;font-weight:600;color:var(--ink-2)}
+.show-item .org .co-tag,.proj .org .co-tag{display:none}
+.show-item .p-sum{margin:10px 0 0;color:var(--ink-2);font-size:1.05rem;line-height:1.6}
+.show-item .tags{margin-top:14px;gap:6px}
+.show-item .tags .tag:nth-child(n+5){display:none}
+.show-item .p-actions{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0 24px;margin:0}
+.show-item .p-actions .btn{min-height:46px}
+.show-item .case{display:none}
+.show-pic .frame{border-radius:18px;border:1px solid var(--line-2);box-shadow:var(--shadow-lg);background:var(--surface);overflow:hidden}
+.show-pic .frame>:is(img,video){display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 0;background:var(--surface-2)}
+.show-pic .mock{aspect-ratio:16/10;align-content:center}
+@media (min-width:961px){
+  .show-list{width:39%}
+  .show-media{position:absolute;inset-block:0;inset-inline-end:0;width:57%;visibility:inherit}
+  /* the soft stage is drawn once, behind every picture */
+  .show::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:57%;border-radius:var(--r-l);background:var(--soft)}
+  .show-pic{height:100%;padding:clamp(20px,2.6vw,36px);display:grid;align-content:center}
+  .show-item:not(.on) .show-media{opacity:0;transform:translateY(18px)}
+  .show-media{transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility .35s}
+  .show-pic .mock{font-size:.95rem;padding:26px;gap:14px}
+  .show-pic .mock .box{padding:16px;gap:9px}
+  .show-pic .mock .num{font-size:1.5rem}
+  .show-pic .mock .offer{padding:13px 16px}
+}
+@media (max-width:960px){.show-media{padding:4px 0 18px}.show-pic .frame{box-shadow:none}.show-pic .mock{font-size:.72rem;padding:14px;gap:8px}.show-pic .mock .box{padding:9px;gap:5px}.show-pic .mock .offer{padding:8px 11px}}
+.no-js .show-media{position:static;width:auto;opacity:1;transform:none;padding-block:0 18px}
+.no-js .show::before{display:none}.no-js .show-list{width:auto}
+
+/* ───────── project cards on /work ───────── */
+.proj .org{flex-direction:column;align-items:flex-start;gap:8px;font-weight:600}
+.proj .org .pill{white-space:nowrap}
+.proj .p-title{font-family:var(--font);font-weight:700}
+:root[lang="ar"] .proj .p-title{font-family:var(--font-ar)}
+.page-head h1{font-weight:600;letter-spacing:-.045em}
+:root[lang="ar"] :is(.page-head h1,.block-head h2,.hero h1,.show-h button,.proof-n){letter-spacing:0}
+.page-head{background:var(--soft)}
+
+/* ───────── writing: headlines first ───────── */
+.wr-list{list-style:none;border-top:2px solid var(--ink)}
+.wr-list a{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:8px clamp(24px,4vw,56px);align-items:baseline;padding:26px 0;border-bottom:1px solid var(--line-2);color:inherit;text-decoration:none}
+.wr-list h3{margin:0;font-size:clamp(1.15rem,1.7vw,1.4rem);line-height:1.35;letter-spacing:-.02em;text-wrap:balance;transition:color .2s}
+[dir="rtl"] .wr-list h3{text-align:right}
+.wr-list a:hover h3{color:var(--accent)}
+.wr-about{grid-column:2;grid-row:1;display:grid;gap:14px}
+.wr-list p{margin:0;color:var(--ink-2)}
+.wr-tags{display:flex;flex-wrap:wrap;gap:6px}
+.wr-when{color:var(--ink-2);font-weight:600;white-space:nowrap}
+@media (max-width:860px){.wr-list a{grid-template-columns:minmax(0,1fr);padding:20px 0}.wr-about{grid-column:1;grid-row:auto}}
+@media (max-width:640px){#writing:not(.all) .wr-about{display:none}}
+
+/* ───────── the close ───────── */
+.contact.card{--on:var(--accent-ink);--ink:var(--accent-ink);--ink-2:var(--accent-ink);--ink-3:var(--accent-ink);background:var(--accent);color:var(--on);border:0;box-shadow:none;border-radius:var(--r-l);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(32px,5vw,72px);align-items:center;text-align:start;padding:clamp(28px,5vw,64px)}
+.contact.card::before,.contact.card::after{display:none}
+.contact .avatars{display:none}
+.contact h2{grid-column:1;font-weight:600;font-size:clamp(2.2rem,4.9vw,4rem);line-height:1.08;letter-spacing:-.045em;text-wrap:balance;margin:0;color:inherit}
+:root[lang="ar"] .contact h2{letter-spacing:0;line-height:1.35}
+.contact.card>p{grid-column:1;margin:18px 0 0;max-width:44ch;color:inherit;font-size:1.15rem}
+.contact .collab{--bg:var(--accent);grid-column:2;grid-row:1/3;margin:0}
+.contact .collab-btn{color:var(--accent)}
+.contact .c-main{grid-column:1/-1;margin-top:clamp(28px,4vw,44px)}
+.contact .c-way{justify-items:start;padding:20px 0 0;border-radius:0;border:0;border-top:2px solid currentColor;background:none;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.contact .c-way small{grid-column:1/-1}
+.contact .c-way>a,.contact .c-way>a:hover{color:inherit;font-size:clamp(1.05rem,1.9vw,1.5rem)}
+.contact .c-way>a:hover{text-decoration:underline;text-underline-offset:6px}
+.contact .c-way .copy{color:inherit;border:1.5px solid currentColor;background:none;border-radius:999px;padding:0 18px}
+.contact .c-links{grid-column:1/-1;justify-content:flex-start}
+.contact .c-links a,.contact .c-links a:hover{color:inherit}
+.contact .avail{grid-column:1/-1;justify-content:flex-start;margin-top:14px}
+.contact .avail{list-style:none;padding:0;gap:4px 22px;font-weight:600}
+.contact .avail li+li::before{content:"·";margin-inline-end:22px}
+.contact :focus-visible{outline-color:currentColor}
+@media (max-width:860px){.contact.card{grid-template-columns:minmax(0,1fr)}.contact .collab{grid-column:1;grid-row:auto;height:170px}}
+
+/* footer: quiet after the close */
+.ft-card{background:none;border:0;box-shadow:none;border-radius:0;padding-inline:0}
+.ft-card::before,.ft-sign{display:none}
+.ft-cols h3{font-family:var(--font);letter-spacing:0;text-transform:none;font-size:1rem;color:var(--ink)}
+:root[lang="ar"] .ft-cols h3{font-family:var(--font-ar)}
+@media (prefers-reduced-motion:reduce){.show-body,.show-media,.show-h i::before,.show-h i::after{transition:none!important}}
+:root[data-motion="reduced"] :is(.show-body,.show-media){transition:none!important}
+
+/* the headline sits on the same line as the buttons, so the desk can start right below */
+@media (min-width:1000px){.hero h1{align-self:end;padding-bottom:4px}.studio{margin-top:-34px}}
+.frame .illus-note{top:9px;bottom:auto;inset:9px 14px auto auto;font-size:.78rem;background:none;border:0;padding:0;color:var(--ink-2)}
+
+/* ───────── libraries: two packages beside the tools ───────── */
+@media (min-width:961px){
+  .lib-row{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:1fr 1fr}
+  .lib-row>.lib-tools{grid-column:2;grid-row:1/3}
+  .lib-row .lib-card:not(.lib-tools){display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);height:100%}
+  .lib-row .lib-card>img{height:100%;aspect-ratio:auto;object-fit:cover;object-position:0 0;border-bottom:0}
+}
+.lib-card{box-shadow:none;border-color:transparent}
+.lib-card:hover{border-color:var(--accent)}
+.lib-count{font-weight:600}
+
+/* tutoring belongs with the career above it */
+#tutoring{padding-top:0}
+.tcard{box-shadow:none;border:0;background:var(--soft)}
+
+@media (max-width:640px){
+  .contact .c-way{grid-template-columns:minmax(0,1fr)}
+  .contact .c-way>a{font-size:clamp(.95rem,4.5vw,1.3rem);overflow-wrap:normal}
+  .contact .c-way .copy{justify-self:start}
+  section.sec{padding:52px 0}
+}
+
+/* ───────── details window ───────── */
+.m-org{gap:8px 12px}
+.m-org .co-tag{margin-inline-start:10px}
+.content h2#mTitle{margin-top:12px}
+.m-alt{direction:inherit;text-align:start}
+
+/* ───────── inner pages ───────── */
+.kicker{font:600 1rem/1.5 var(--font)!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink-2)!important}
+:root[lang="ar"] .kicker{font-family:var(--font-ar)!important}
+.sec-title h2{font-weight:600;letter-spacing:-.035em}
+:root[lang="ar"] .sec-title h2{letter-spacing:0}
+.menu a.nav-hire:is(.active,[aria-current]){background:var(--accent);color:var(--accent-ink)!important}
+.card{box-shadow:none}
+a.card:hover,.card.proj:hover{border-color:var(--accent)}
+.hire-hero{background:var(--soft);padding:48px 0 clamp(40px,5vw,72px)}
+.hire-head h1{margin:0 0 18px;font-size:clamp(2rem,4.6vw,3.6rem);font-weight:600;line-height:1.12}
+.hire-avatar{border:0;box-shadow:none}
+.svc .ico{font-size:1.5rem;background:none;width:auto;height:auto;justify-content:start;place-items:center start}
+.player.card{padding:0;border:0;background:none;border-radius:var(--r-l);overflow:hidden}
+.player.card::before,.player.card::after{display:none}
+.t-years{background:var(--accent)}
+.info>.item:nth-child(6){grid-column:1/-1}
+.info .sub.ar-text{direction:inherit;text-align:start}
+.faq{margin-inline:0}
+section.sec .cta{justify-content:flex-start}
+.hire-head .hello{margin-bottom:12px}
+.page-part:focus,section[tabindex="-1"]:focus,section[tabindex="-1"]:focus-visible,[role="tabpanel"]:focus{outline:none}
+.ft-card{overflow:visible}
+.ft-brand>img{border:0;box-shadow:none}
+.ft-cta .btn{color:var(--ink)}.ft-cta .btn.primary{color:var(--accent-ink)}
+@media (min-width:901px){.ft-card{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}.ft-cols{grid-template-columns:auto auto auto;justify-content:space-between}.ft-cols a{overflow-wrap:normal}}
+/* on a phone the drawings beside each job add length, not information */
+@media (max-width:640px){.xp-art{display:none}}
+
+/* small labels sit on their own tint: a little ink keeps them readable in every palette */
+.tag{color:color-mix(in srgb,var(--accent) 88%,var(--ink))}

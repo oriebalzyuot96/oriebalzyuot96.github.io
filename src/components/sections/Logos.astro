@@ -1,13 +1,10 @@
 ---
-/* Platforms and teams marquee (home, under the proof strip). The second set only makes the loop seamless. */
+/* Platforms and teams, as one readable line under the facts. */
 import { useT } from '../../i18n';
 const t = useT(Astro.currentLocale);
 const names = ['wasl', 'sba', 'sce', 'contracts', 'mirafh', 'tahaluf', 'shepherd', 'penguin'];
 ---
-<div class="logos" role="region" aria-labelledby="logosTitle">
+<div class="names wrap">
   <p id="logosTitle"><Fragment set:html={t('logos.t')} /></p>
-  <div class="logos-mask"><div class="track">
-    {names.map(n => <span><Fragment set:html={t(`lg.${n}`)} /></span>)}
-    {names.map(n => <span aria-hidden="true"><Fragment set:html={t(`lg.${n}`)} /></span>)}
-  </div></div>
+  <ul aria-labelledby="logosTitle">{names.map(n => <li><Fragment set:html={t(`lg.${n}`)} /></li>)}</ul>
 </div>
