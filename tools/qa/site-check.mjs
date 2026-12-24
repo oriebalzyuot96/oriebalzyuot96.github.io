@@ -153,6 +153,7 @@ if (part === 'use') {
     check(await p.evaluate(() => document.activeElement.closest('.show-item')?.id) === 'f-cssmend', pre + ' arrow key moves to the next project');
     await p.keyboard.press('Enter'); await p.waitForTimeout(500);
     check(await shown(p, 'f-cssmend'), pre + ' Enter opens it');
+    check(await p.locator(`#f-cssmend a[href="https://cssmend.pages.dev${pre}/"]`).first().isVisible(), pre + ' cssmend live link shown');
     await kh.click(); await p.waitForTimeout(400);
     await p.locator('#f-penvia [data-case]').click(); await p.waitForTimeout(500);
     check(await p.locator('#mTitle').isVisible() && await p.locator('#sheet .m-hl li').count() === 4, pre + ' details window opens in full');

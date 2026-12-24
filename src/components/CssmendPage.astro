@@ -16,7 +16,9 @@ const words = Object.fromEntries(['fits', 'wide', 'one', 'many', 'loading'].map(
 const data = pages.map(p => ({ ...p, why: t(`cm.${p.id}.why`) }));
 ---
 <Base title={meta.title} description={meta.description} schema={pageSchema('cssmend', lang)}>
-  <PageHead kicker="cssmend" title={t('cm.h')} lede={t('cm.lede')} crumb={meta.name} />
+  <PageHead kicker="cssmend" title={t('cm.h')} lede={t('cm.lede')} crumb={meta.name}>
+    <a class="btn primary cm-site" href={lang === 'ar' ? 'https://cssmend.pages.dev/ar/' : 'https://cssmend.pages.dev/'}>{t('cm.site')}</a>
+  </PageHead>
 
   <section class="sec cm" aria-labelledby="cmTry">
     <div class="wrap" data-cm data-words={JSON.stringify(words)}>
@@ -77,6 +79,7 @@ const data = pages.map(p => ({ ...p, why: t(`cm.${p.id}.why`) }));
 </Base>
 
 <style>
+.cm-site{margin-top:22px}
 .cm-tools{display:grid;gap:14px}
 .cm-row{display:flex;flex-wrap:wrap;gap:12px}
 .cm-set{display:flex;flex-wrap:wrap;gap:8px}

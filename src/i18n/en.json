@@ -210,6 +210,7 @@
  "cm.h4": "Runs from the command line with a picture report, and can fail a build when a layout breaks",
  "cm.alt": "cssmend demo: a team list whose long email runs off a phone screen, and the same list repaired beside it.",
  "cm.btn": "Try it here",
+ "cm.site": "Open the cssmend site ↗",
  "cm.h": "Break a layout, then mend it",
  "cm.lede": "cssmend is a tool I built for front-end developers. It breaks a page on purpose and returns the CSS that repairs it.",
  "cm.try": "Try it",
