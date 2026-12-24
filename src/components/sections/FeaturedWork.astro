@@ -1,5 +1,5 @@
 ---
-/* Home: eight projects as one list with a large stage beside it. Opening a project shows its picture on the stage.
+/* Home: nine projects as one list with a large stage beside it. Opening a project shows its picture on the stage.
    On narrow screens the picture opens inside the list. Ids are prefixed with "f-" so they never clash with /work.
    Without JavaScript every project is open. */
 import { useT, langOf } from '../../i18n';
@@ -13,7 +13,7 @@ const all = buildCards(t, lang === 'ar');
 const pick = (...ids: string[]) => ids.map(id => all.find(c => c.id === id)).filter((c): c is Card => !!c);
 const groups = [
   { title: t('feat.co'), items: pick('p-wasl', 'p-sba', 'p-seac', 'p-contracts') },
-  { title: t('feat.own'), items: pick('p-penvia', 'p-nawa', 'p-calm-plan', 'p-5min-refresh') },
+  { title: t('feat.own'), items: pick('p-penvia', 'p-cssmend', 'p-nawa', 'p-calm-plan', 'p-5min-refresh') },
 ];
 const firstId = groups[0].items[0].id;
 ---

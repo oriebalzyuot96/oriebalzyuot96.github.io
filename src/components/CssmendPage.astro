@@ -1,0 +1,185 @@
+---
+/* /cssmend and /ar/cssmend: try the tool. Two live copies of a small page, one as written and one with the CSS that
+   cssmend found. The messages above them are measured in the visitor's own browser, not written by hand.
+   Data: tools/cssmend-data.mjs. */
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { useT, langOf } from '../i18n';
+import { PAGE_META, pageSchema } from '../data/seo';
+import pages from '../data/cssmend.json';
+const lang = langOf(Astro.currentLocale);
+const t = useT(Astro.currentLocale);
+const meta = PAGE_META.cssmend[lang];
+const STRESS = ['normal', 'long', 'word', 'big'];
+const WIDTHS = [[360, 'cm.phone'], [600, 'cm.large'], [768, 'cm.tablet']] as const;
+const words = Object.fromEntries(['fits', 'wide', 'one', 'many', 'loading'].map(k => [k, t(`cm.v.${k}`)]));
+const data = pages.map(p => ({ ...p, why: t(`cm.${p.id}.why`) }));
+---
+<Base title={meta.title} description={meta.description} schema={pageSchema('cssmend', lang)}>
+  <PageHead kicker="cssmend" title={t('cm.h')} lede={t('cm.lede')} crumb={meta.name} />
+
+  <section class="sec cm" aria-labelledby="cmTry">
+    <div class="wrap" data-cm data-words={JSON.stringify(words)}>
+      <div class="block-head"><h2 id="cmTry">{t('cm.try')}</h2><p>{t('cm.tryP')}</p></div>
+      <noscript><p class="cm-why">{t('cm.nojs')}</p></noscript>
+
+      <div class="cm-tools">
+        <div class="cm-set" role="radiogroup" aria-label={t('cm.pages')} data-set="page">
+          {data.map((p, i) => <button type="button" class="cm-opt" role="radio" aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-value={i}>{t(`cm.${p.id}`)}</button>)}
+        </div>
+        <div class="cm-row">
+          <div class="cm-set cm-seg" role="radiogroup" aria-label={t('cm.stress')} data-set="stress">
+            {STRESS.map(s => <button type="button" class="cm-opt" role="radio" aria-checked={s === 'word' ? 'true' : 'false'} tabindex={s === 'word' ? 0 : -1} data-value={s}>{t(`cm.s.${s}`)}</button>)}
+          </div>
+          <div class="cm-set cm-seg" role="radiogroup" aria-label={t('cm.width')} data-set="width">
+            {WIDTHS.map(([w, k]) => <button type="button" class="cm-opt" role="radio" aria-checked={w === 360 ? 'true' : 'false'} tabindex={w === 360 ? 0 : -1} data-value={w}>{t(k)}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <p class="cm-why" data-why>{data[0].why}</p>
+
+      <div class="cm-pair">
+        {(['before', 'after'] as const).map(side => (
+          <div class="cm-side" data-side={side}>
+            <h3>{t(`cm.${side}`)}</h3>
+            <p class="cm-verdict" data-verdict role="status">{words.loading}</p>
+            <div class="cm-stage"><iframe title={t(`cm.${side}`)} data-frame></iframe></div>
+          </div>
+        ))}
+      </div>
+
+      <div class="cm-code">
+        <div class="cm-code-head"><h3>{t('cm.css')}</h3><button type="button" class="btn" data-copy={data[0].css} data-css-copy>{t('cm.copy')}</button></div>
+        <pre dir="ltr" tabindex="0" aria-label={t('cm.css')}><code data-css>{data[0].css}</code></pre>
+      </div>
+    </div>
+    <script type="application/json" id="cmData" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+  </section>
+
+  <section class="sec cm" aria-labelledby="cmHow">
+    <div class="wrap cm-two">
+      <div>
+        <h2 id="cmHow">{t('cm.how')}</h2>
+        <ol class="cm-steps">{[1, 2, 3, 4].map(i => <li set:html={t(`cm.how${i}`)} />)}</ol>
+      </div>
+      <div>
+        <h2>{t('cm.res')}</h2>
+        <dl class="cm-res">
+          <div><dt>{t('cm.r1')}</dt><dd>{t('cm.r1n')}</dd></div>
+          <div><dt>{t('cm.r2')}</dt><dd>{t('cm.r2n')}</dd></div>
+          <div><dt>{t('cm.r3')}</dt><dd>{t('cm.r3n')}</dd></div>
+        </dl>
+        <p>{t('cm.resP')}</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+.cm-tools{display:grid;gap:14px}
+.cm-row{display:flex;flex-wrap:wrap;gap:12px}
+.cm-set{display:flex;flex-wrap:wrap;gap:8px}
+.cm-opt{min-height:44px;padding:8px 16px;border:1.5px solid var(--line-2);border-radius:999px;background:var(--surface);color:var(--ink-2);font-family:inherit;font-size:.95rem;font-weight:600;line-height:1.3;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.cm-opt:hover{border-color:var(--accent);color:var(--ink)}
+.cm-opt[aria-checked="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.cm-opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.cm-seg{gap:0;padding:4px;border:1.5px solid var(--line-2);border-radius:26px;background:var(--surface)}
+.cm-seg .cm-opt{border-color:transparent;background:none}
+.cm-seg .cm-opt[aria-checked="true"]{background:var(--soft);color:var(--ink);border-color:var(--accent)}
+.cm-why{margin:22px 0;max-width:70ch;font-size:1.08rem;line-height:1.65;color:var(--ink-2)}
+.cm-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:clamp(14px,2.6vw,32px);border-radius:var(--r-l);background:var(--soft)}
+.cm-side{min-width:0;text-align:center}
+.cm-side h3,.cm-code h3{margin:0;font-size:1.15rem}
+.cm-verdict{margin:4px 0 14px;font-weight:600;color:var(--ink);min-height:1.6em}
+.cm-verdict::before{content:"";display:inline-block;width:.7em;height:.7em;margin-inline-end:.5em;border-radius:50%;background:var(--line-2)}
+.cm-verdict[data-ok="true"]::before{background:var(--ok)}
+.cm-verdict[data-ok="false"]::before{border-radius:2px;background:var(--warn)}
+.cm-stage{height:460px;overflow:hidden;display:flex;justify-content:center}
+.cm-stage iframe{flex:none;border:1px solid var(--line-2);border-radius:14px;background:#fff;transform-origin:50% 0;color-scheme:light}
+.cm-code{margin-top:24px;border:1px solid var(--line-2);border-radius:20px;background:var(--surface);overflow:hidden}
+.cm-code-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line-2)}
+.cm-code pre{margin:0;padding:18px 20px;overflow-x:auto;font:500 .95rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--ink);background:none;text-align:left}
+.cm-code code{padding:0;background:none;color:inherit;font:inherit}
+section.cm{padding-block:clamp(40px,5vw,64px)}
+section.cm+section.cm{padding-top:0}
+.cm-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px clamp(32px,6vw,88px)}
+.cm-two h2{margin:0 0 18px;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2}
+.cm-steps{margin:0;padding-inline-start:1.4em;display:grid;gap:14px;line-height:1.65;color:var(--ink-2)}
+.cm-steps li::marker{color:var(--accent);font-weight:700}
+.cm-res{margin:0 0 18px}
+.cm-res div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line-2)}
+.cm-res dt{color:var(--ink-2);flex:1 1 220px}
+.cm-res dd{margin:0;font-weight:700;color:var(--ink)}
+.cm-two p{line-height:1.65;color:var(--ink-2)}
+@media (max-width:760px){.cm-pair{grid-template-columns:minmax(0,1fr)}.cm-stage{height:400px}.cm-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));border-radius:26px;width:100%}.cm-seg .cm-opt{padding-inline:8px}.cm-seg[data-set="width"]{grid-template-columns:repeat(3,auto)}}
+</style>
+
+<script>
+  type Page = { id: string; html: string; css: string; fixed: boolean; why: string };
+  type Probe = { stress(kind: string): void; measure(): Record<string, number> };
+  const root = document.querySelector<HTMLElement>('[data-cm]')!;
+  const pages: Page[] = JSON.parse(document.getElementById('cmData')!.textContent!);
+  const words = JSON.parse(root.dataset.words!);
+  const state = { page: '0', stress: 'word', width: '360' };
+  const sides = [...root.querySelectorAll<HTMLElement>('[data-side]')].map(el => ({
+    el, frame: el.querySelector('iframe')!, stage: el.querySelector<HTMLElement>('.cm-stage')!, verdict: el.querySelector<HTMLElement>('[data-verdict]')!,
+  }));
+  let turn = 0;
+
+  const size = () => sides.forEach(({ frame, stage }) => {
+    const width = Number(state.width), scale = Math.min(1, stage.clientWidth / (width + 2));
+    frame.style.width = `${width + 2}px`;
+    frame.style.height = `${Math.floor(stage.clientHeight / scale)}px`;
+    frame.style.transform = `scale(${scale})`;
+  });
+
+  const say = (el: HTMLElement, found: Record<string, number>, slide: number) => {
+    const n = Object.keys(found).length;
+    el.dataset.ok = String(!n);
+    el.textContent = !n ? words.fits : slide > 1 ? words.wide.replace('{n}', String(slide)) : n === 1 ? words.one : words.many.replace('{n}', String(n));
+  };
+
+  const show = () => {
+    const page = pages[Number(state.page)], mine = ++turn;
+    size();
+    for (const { el, frame, verdict } of sides) {
+      const css = el.dataset.side === 'after' ? page.css : '';
+      delete verdict.dataset.ok;
+      verdict.textContent = words.loading;
+      frame.onload = async () => {
+        const win = frame.contentWindow as (Window & { __cssmend?: Probe }) | null;
+        if (mine !== turn || !win?.__cssmend) return;
+        await win.document.fonts.ready;
+        win.__cssmend.stress(state.stress);
+        const doc = win.document.documentElement;
+        say(verdict, win.__cssmend.measure(), doc.scrollWidth - doc.clientWidth);
+      };
+      frame.srcdoc = page.html.replace('</head>', `<style>html{scrollbar-width:thin}${css}</style></head>`).replace('</body>', '<script src="/assets/cssmend/probe.js"><\/script></body>');
+    }
+    root.querySelector('[data-why]')!.textContent = page.why;
+    root.querySelector('[data-css]')!.textContent = page.css;
+    root.querySelector<HTMLElement>('[data-css-copy]')!.dataset.copy = page.css;
+  };
+
+  for (const set of root.querySelectorAll<HTMLElement>('[data-set]')) {
+    const options = [...set.querySelectorAll<HTMLButtonElement>('.cm-opt')];
+    const pick = (b: HTMLButtonElement) => {
+      options.forEach(o => { o.setAttribute('aria-checked', String(o === b)); o.tabIndex = o === b ? 0 : -1; });
+      state[set.dataset.set as keyof typeof state] = b.dataset.value!;
+      show();
+    };
+    set.addEventListener('click', e => { const b = (e.target as Element).closest<HTMLButtonElement>('.cm-opt'); if (b) pick(b); });
+    set.addEventListener('keydown', e => {
+      const back = document.documentElement.dir === 'rtl' ? 'ArrowRight' : 'ArrowLeft', next = back === 'ArrowLeft' ? 'ArrowRight' : 'ArrowLeft';
+      const step = e.key === next || e.key === 'ArrowDown' ? 1 : e.key === back || e.key === 'ArrowUp' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      const b = options[(options.indexOf(document.activeElement as HTMLButtonElement) + step + options.length) % options.length];
+      b.focus();
+      pick(b);
+    });
+  }
+  new ResizeObserver(size).observe(root);
+  show();
+</script>

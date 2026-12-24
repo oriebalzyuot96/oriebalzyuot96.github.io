@@ -1,5 +1,5 @@
 // Checks a built site in Chrome. Exits 1 if anything fails.
-//   node tools/qa/site-check.mjs <part> [baseUrl]      parts: axe | palettes | layout | use
+//   node tools/qa/site-check.mjs <part> [baseUrl]      parts: axe | palettes | layout | use | cssmend
 // Without baseUrl it serves ./dist itself. Needs Playwright: set PW=<path to the playwright-core package>.
 import http from 'node:http';
 import fs from 'node:fs';
@@ -25,7 +25,7 @@ if (!base) {
   await new Promise(ok => server.on('listening', ok));
   base = 'http://127.0.0.1:' + server.address().port;
 }
-const PAGES = ['/', '/work/', '/about/', '/lab/', '/writing/', '/hire/', '/hire/saudi-arabia/', '/tutoring/'];
+const PAGES = ['/', '/work/', '/about/', '/lab/', '/writing/', '/hire/', '/hire/saudi-arabia/', '/tutoring/', '/cssmend/'];
 const BOTH = PAGES.flatMap(p => [p, '/ar' + p]);
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0, good = 0;
@@ -112,20 +112,47 @@ if (part === 'layout') {
   });
 }
 
+if (part === 'cssmend') {
+  await pool(['', '/ar'], 2, async pre => {
+    const { p, errors, done } = await open(pre + '/cssmend/');
+    const settle = () => p.waitForFunction(() => [...document.querySelectorAll('[data-verdict]')].every(v => v.dataset.ok), null, { timeout: 8000 });
+    const ok = side => p.locator(`[data-side="${side}"] [data-verdict]`).getAttribute('data-ok');
+    const names = await p.locator('[data-set="page"] .cm-opt').allTextContents();
+    for (let i = 0; i < names.length; i++) {
+      await p.locator('[data-set="page"] .cm-opt').nth(i).click();
+      const last = i === names.length - 1; let broke = 0, left = 0;
+      for (const s of ['normal', 'long', 'word', 'big']) for (const w of ['360', '600', '768']) {
+        await p.locator(`[data-set="stress"] [data-value="${s}"]`).click(); await p.locator(`[data-set="width"] [data-value="${w}"]`).click(); await settle();
+        if (await ok('before') === 'false') broke++;
+        if (await ok('after') === 'false') { left++; if (!last) console.log(`  ${pre} ${names[i]} ${s} ${w}: ${await p.locator('[data-side="after"] [data-verdict]').textContent()}`); }
+      }
+      check(broke > 0, `${pre} ${names[i]}: breaks somewhere before`);
+      check(last ? left > 0 : left === 0, `${pre} ${names[i]}: ${left} broken views left after`);
+    }
+    await p.locator('[data-set="page"] .cm-opt').first().click(); await settle();
+    await p.keyboard.press(pre ? 'ArrowLeft' : 'ArrowRight');
+    check(await p.locator('[data-set="page"] .cm-opt').nth(1).getAttribute('aria-checked') === 'true', pre + ' arrow keys choose the next page');
+    check((await p.locator('[data-css]').textContent()).includes('.layout'), pre + ' the CSS follows the page');
+    check(await p.locator('[data-css-copy]').getAttribute('data-copy') === await p.locator('[data-css]').textContent(), pre + ' copy gives the shown CSS');
+    check(!errors.length, pre + ' ' + errors.join('; '));
+    await done();
+  });
+}
+
 if (part === 'use') {
   const shown = (p, id) => p.locator(`#${id} .show-media`).evaluate(e => { const s = getComputedStyle(e); return s.visibility === 'visible' && +s.opacity > .9 && e.offsetHeight > 0; });
   for (const pre of ['', '/ar']) {
     const { p, errors, done } = await open(pre + '/');
-    check(await p.locator('.show-item').count() === 8, pre + ' eight projects');
+    check(await p.locator('.show-item').count() === 9, pre + ' nine projects');
     check(await p.locator('.show-item.on').count() === 1 && await shown(p, 'f-wasl'), pre + ' first project open');
     const kh = p.locator('#f-penvia .show-h button');
     await kh.click(); await p.waitForTimeout(500);
     check(await kh.getAttribute('aria-expanded') === 'true' && await shown(p, 'f-penvia') && !(await shown(p, 'f-wasl')), pre + ' choosing a project swaps the picture');
     check(await p.locator('#f-wasl [data-case]').evaluate(e => getComputedStyle(e).visibility) === 'hidden', pre + ' closed projects are out of the tab order');
     await kh.focus(); await p.keyboard.press('ArrowDown');
-    check(await p.evaluate(() => document.activeElement.closest('.show-item')?.id) === 'f-nawa', pre + ' arrow key moves to the next project');
+    check(await p.evaluate(() => document.activeElement.closest('.show-item')?.id) === 'f-cssmend', pre + ' arrow key moves to the next project');
     await p.keyboard.press('Enter'); await p.waitForTimeout(500);
-    check(await shown(p, 'f-nawa'), pre + ' Enter opens it');
+    check(await shown(p, 'f-cssmend'), pre + ' Enter opens it');
     await kh.click(); await p.waitForTimeout(400);
     await p.locator('#f-penvia [data-case]').click(); await p.waitForTimeout(500);
     check(await p.locator('#mTitle').isVisible() && await p.locator('#sheet .m-hl li').count() === 4, pre + ' details window opens in full');
@@ -149,12 +176,12 @@ if (part === 'use') {
   }
   { // no JavaScript: every project is readable
     const { p, done } = await open('/', { javaScriptEnabled: false });
-    check(await p.locator('.show-item .p-sum >> visible=true').count() === 8, 'no JavaScript: all projects open');
+    check(await p.locator('.show-item .p-sum >> visible=true').count() === 9, 'no JavaScript: all projects open');
     check(await p.locator('h1').isVisible(), 'no JavaScript: headline'); await done();
   }
   { // work page: tabs, filters, all cards
     const { p, errors, done } = await open('/work/');
-    check(await p.locator('.proj').count() === 56, 'work: 56 cards');
+    check(await p.locator('.proj').count() === 57, 'work: 57 cards');
     await p.locator('.chip[data-f="fin"]').click(); await p.waitForTimeout(400);
     check(await p.locator('.proj >> visible=true').count() === 1, 'work: filter');
     await done(); check(!errors.length, 'work errors ' + errors.join('; '));

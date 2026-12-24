@@ -207,3 +207,7 @@ section.sec .cta{justify-content:flex-start}
 
 /* small labels sit on their own tint: a little ink keeps them readable in every palette */
 .tag{color:color-mix(in srgb,var(--accent) 88%,var(--ink))}
+
+/* long words and text at 200% stay on the screen: found and tested with cssmend */
+.skip,.hello,.line,.contact .c-way>a,h3,.ft-cols a{overflow-wrap:anywhere}
+.w{white-space:normal}
