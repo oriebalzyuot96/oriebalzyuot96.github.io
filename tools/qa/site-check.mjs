@@ -118,34 +118,34 @@ if (part === 'use') {
     const { p, errors, done } = await open(pre + '/');
     check(await p.locator('.show-item').count() === 8, pre + ' eight projects');
     check(await p.locator('.show-item.on').count() === 1 && await shown(p, 'f-wasl'), pre + ' first project open');
-    const kh = p.locator('#f-rasmly .show-h button');
+    const kh = p.locator('#f-penvia .show-h button');
     await kh.click(); await p.waitForTimeout(500);
-    check(await kh.getAttribute('aria-expanded') === 'true' && await shown(p, 'f-rasmly') && !(await shown(p, 'f-wasl')), pre + ' choosing a project swaps the picture');
+    check(await kh.getAttribute('aria-expanded') === 'true' && await shown(p, 'f-penvia') && !(await shown(p, 'f-wasl')), pre + ' choosing a project swaps the picture');
     check(await p.locator('#f-wasl [data-case]').evaluate(e => getComputedStyle(e).visibility) === 'hidden', pre + ' closed projects are out of the tab order');
     await kh.focus(); await p.keyboard.press('ArrowDown');
     check(await p.evaluate(() => document.activeElement.closest('.show-item')?.id) === 'f-nawa', pre + ' arrow key moves to the next project');
     await p.keyboard.press('Enter'); await p.waitForTimeout(500);
     check(await shown(p, 'f-nawa'), pre + ' Enter opens it');
     await kh.click(); await p.waitForTimeout(400);
-    await p.locator('#f-rasmly [data-case]').click(); await p.waitForTimeout(500);
+    await p.locator('#f-penvia [data-case]').click(); await p.waitForTimeout(500);
     check(await p.locator('#mTitle').isVisible() && await p.locator('#sheet .m-hl li').count() === 4, pre + ' details window opens in full');
     await p.keyboard.press('Escape'); await p.waitForTimeout(400);
-    check(!(await p.locator('#mTitle').isVisible()) && await p.evaluate(() => !!document.activeElement.closest('#f-rasmly')), pre + ' Escape closes it and returns the focus');
-    check(await p.locator('#f-rasmly a[href="https://rasmly.pages.dev/"]').first().isVisible(), pre + ' live link shown');
+    check(!(await p.locator('#mTitle').isVisible()) && await p.evaluate(() => !!document.activeElement.closest('#f-penvia')), pre + ' Escape closes it and returns the focus');
+    check(await p.locator('#f-penvia a[href="https://penvia.pages.dev/"]').first().isVisible(), pre + ' live link shown');
     check(!errors.length, pre + ' errors ' + errors.join('; '));
     await done();
   }
   { // phone: opens in place and can be folded away
     const { p, done } = await open('/', { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
-    const b = p.locator('#f-rasmly .show-h button');
-    await b.tap(); await p.waitForTimeout(700); check(await shown(p, 'f-rasmly'), 'phone: opens');
+    const b = p.locator('#f-penvia .show-h button');
+    await b.tap(); await p.waitForTimeout(700); check(await shown(p, 'f-penvia'), 'phone: opens');
     check((await b.boundingBox()).y >= 60, 'phone: title stays in view');
     await b.tap(); await p.waitForTimeout(500); check(await b.getAttribute('aria-expanded') === 'false', 'phone: folds');
     console.log('phone home length', await p.evaluate(() => document.documentElement.scrollHeight));
     await done();
   }
   { // link straight to a project
-    const { p, done } = await open('/#f-rasmly'); check(await shown(p, 'f-rasmly'), 'link opens its project'); await done();
+    const { p, done } = await open('/#f-penvia'); check(await shown(p, 'f-penvia'), 'link opens its project'); await done();
   }
   { // no JavaScript: every project is readable
     const { p, done } = await open('/', { javaScriptEnabled: false });
@@ -158,7 +158,7 @@ if (part === 'use') {
     await p.locator('.chip[data-f="fin"]').click(); await p.waitForTimeout(400);
     check(await p.locator('.proj >> visible=true').count() === 1, 'work: filter');
     await done(); check(!errors.length, 'work errors ' + errors.join('; '));
-    const k = await open('/work/#p-rasmly'); check(await k.p.locator('#p-rasmly').isVisible(), 'work: link opens the right tab'); await k.done();
+    const k = await open('/work/#p-penvia'); check(await k.p.locator('#p-penvia').isVisible(), 'work: link opens the right tab'); await k.done();
   }
   { // motion on: 3D desk starts, pause button reachable
     const { p, errors, done } = await open('/', { reducedMotion: 'no-preference' });

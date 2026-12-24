@@ -111,10 +111,10 @@ export const PROJECTS: Project[] = [
     actions: [{ kind: 'link', href: 'https://www.npmjs.com/package/nawa-captcha', raw: 'npm ↗', primary: true }, { kind: 'link', href: 'https://github.com/oriebalzyuot96/nawa-captcha', raw: 'GitHub ↗' }] },
 
   /* ───────── 03 · projects (calm-plan is prepended from tools.ts) ───────── */
-  { id: 'p-rasmly', key: 'rl', part: 'app', c: 'app', featured: true, pill: ['live', 'st.live'], altName: 'رسملي', hl: 4, float: ['✏️', 'rl.float'],
+  { id: 'p-penvia', key: 'pv', part: 'app', c: 'app', featured: true, pill: ['live', 'st.live'], altName: 'بنفيا', hl: 4, float: ['✏️', 'pv.float'],
     tags: ['React 19', 'TypeScript', 'Computer vision', 'Figma plugin', 'OCR', 'Cloudflare'],
-    media: img('rasmly.pages.dev', '/assets/rasmly.jpg', 'rl.alt'),
-    actions: [{ kind: 'link', href: 'https://rasmly.pages.dev/', label: 'btn.live', primary: true }] },
+    media: img('penvia.pages.dev', '/assets/penvia.jpg', 'pv.alt'),
+    actions: [{ kind: 'link', href: 'https://penvia.pages.dev/', label: 'btn.live', primary: true }] },
   { id: 'p-dada', key: 'dd', part: 'app', c: 'app', pill: ['soon', 'st.launch'], altName: 'دادة', hl: 3, float: ['🧸', 'dd.float'],
     tags: ['Own business', 'Website + app', 'UI/UX', 'Arabic RTL', 'Map'],
     media: img('behance.net/gallery/257329173/Dada', '/assets/dada-behance.jpg', 'dd.alt'),
