@@ -11,7 +11,7 @@ export interface Card {
   title: string; titleLtr?: boolean; altName?: string;
   summary: string; desc?: string; hl: string[]; float?: string;
   tags: string[];
-  media: (Media & { video?: undefined }) | { kind: 'video'; bar: string; video: string; poster: string; alt: string };
+  media: (Media & { video?: undefined }) | { kind: 'video'; bar: string; video: string; poster: string; alt: string; mp4Only?: boolean };
   mediaAlt?: string;
   caseStudy?: { c: string; a: string[]; r: string };
   actions: CardAction[];
@@ -27,7 +27,7 @@ export function buildCards(t: (k: string) => string, isAr: boolean): Card[] {
     hl: Array.from({ length: p.hl }, (_, i) => t(`${p.key}.h${i + 1}`)),
     float: p.float ? (p.float[0] ? `${p.float[0]} ` : '') + t(p.float[1]) : undefined,
     tags: p.tags,
-    media: p.media, mediaAlt: p.media.alt ?? (p.media.altKey ? t(p.media.altKey) : ''),
+    media: p.media.film ? { kind: 'video', bar: p.media.bar, video: p.media.film, poster: p.media.src!, alt: t(p.media.altKey!), mp4Only: true } : p.media, mediaAlt: p.media.alt ?? (p.media.altKey ? t(p.media.altKey) : ''),
     caseStudy: p.hasCase ? { c: t(`${p.key}.c`), a: [1, 2, 3].map(i => t(`${p.key}.a${i}`)), r: t(`${p.key}.r`) } : undefined,
     actions: p.actions.filter(a => a.kind !== 'case').map(a => ({ kind: a.kind as 'link' | 'shots', href: hrefFor(a.href, isAr), html: a.raw ?? t(a.label!), primary: a.primary })),
   });

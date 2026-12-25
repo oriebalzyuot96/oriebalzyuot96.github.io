@@ -22,8 +22,8 @@ const m = card.media;
 )}
 {m.kind === 'video' && (
   <div class="frame"><div class="bar"><i></i><i></i><i></i><span>{m.bar}</span></div>
-    <video controls playsinline preload="metadata" poster={m.poster} width="1280" height="720" aria-label={m.alt}>
-      <source src={`/assets/videos/${m.video}.webm`} type="video/webm" />
+    <video controls playsinline preload="metadata" poster={m.poster} width="1280" height="720" aria-label={m.alt} style={m.mp4Only ? 'object-fit:contain' : undefined}>
+      {!m.mp4Only && <source src={`/assets/videos/${m.video}.webm`} type="video/webm" />}
       <source src={`/assets/videos/${m.video}.mp4`} type="video/mp4" />
     </video>
   </div>

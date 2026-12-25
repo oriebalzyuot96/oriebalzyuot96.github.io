@@ -69,8 +69,19 @@ const tabs = [
     <section class="sec pj-part" data-part="theme" aria-labelledby="thT">
       <div class="wrap">
         <div class="block-head"><h2 id="thT"><Fragment set:html={t('pj.theme.t')} /></h2><p><Fragment set:html={t('pj.theme.p')} /></p></div>
+        <figure class="frame themes-film">
+          <div class="bar"><i></i><i></i><i></i><span>{t('work.film')}</span></div>
+          <video controls playsinline preload="none" poster="/assets/videos/themes-film-poster.jpg" width="1280" height="720" aria-label={t('work.filmAlt')}>
+            <source src="/assets/videos/themes-film.mp4" type="video/mp4" />
+          </video>
+        </figure>
         <div class="projects">{themes.map(c => <ProjectCard card={c} />)}</div>
       </div>
     </section>
   </TabPanel>
 </Base>
+
+<style>
+  .themes-film{max-width:60rem;margin:0 auto 2.5rem}
+  .themes-film video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+</style>

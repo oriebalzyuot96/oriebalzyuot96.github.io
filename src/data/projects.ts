@@ -14,6 +14,8 @@ export interface Media {
   /** literal alt text (company screenshots) or an i18n key */
   alt?: string; altKey?: string; pos?: string;
   html?: string;
+  /** a film in /assets/videos/<film>.mp4, shown in place of the picture (which stays its poster) */
+  film?: string;
 }
 export interface Project {
   id: string; key: string; part: Part; c: string;
@@ -93,7 +95,7 @@ export const PROJECTS: Project[] = [
   /* ───────── 02 · libraries (tools and chatbot kit are appended from tools.ts) ───────── */
   { id: 'p-nawa', key: 'nw', part: 'lib', c: 'lib', featured: true, pill: ['live', 'st.live'], hl: 3, float: ['🧩', 'nw.float'],
     tags: ['React', 'Vue', 'Svelte', 'Angular', 'React Native', 'Charts', 'WCAG 2.2'],
-    media: img('oriebalzyuot96.github.io/pelagic-ui', '/assets/pelagic-ui.jpg', 'nw.alt'),
+    media: { ...img('oriebalzyuot96.github.io/pelagic-ui', '/assets/videos/pelagic-ui-film-poster.jpg', 'nw.alt', 1280, 720), film: 'pelagic-ui-film' },
     actions: [{ kind: 'link', href: live('https://oriebalzyuot96.github.io/pelagic-ui/', 'https://oriebalzyuot96.github.io/pelagic-ui/ar/'), label: 'nw.docs', primary: true },
       { kind: 'link', href: 'https://www.npmjs.com/package/pelagic', raw: 'npm ↗' }, { kind: 'link', href: 'https://github.com/oriebalzyuot96/pelagic-ui', label: 'nw.gh' },
       { kind: 'link', href: 'https://oriebalzyuot96.github.io/pelagic-ui/space/', label: 'nw.space' }] },
