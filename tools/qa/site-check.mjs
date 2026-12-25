@@ -196,7 +196,7 @@ if (part === 'use') {
   }
   { // work page: tabs, filters, all cards
     const { p, errors, done } = await open('/work/');
-    check(await p.locator('.proj').count() === 58, 'work: 58 cards');
+    check(await p.locator('.proj').count() === 59, 'work: 59 cards');
     await p.locator('.chip[data-f="fin"]').click(); await p.waitForTimeout(400);
     check(await p.locator('.proj >> visible=true').count() === 1, 'work: filter');
     await done(); check(!errors.length, 'work errors ' + errors.join('; '));
