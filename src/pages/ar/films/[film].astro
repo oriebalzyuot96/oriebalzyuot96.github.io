@@ -1,0 +1,6 @@
+---
+import FilmPage from '../../../components/FilmPage.astro';
+import { FILMS } from '../../../data/films';
+export const getStaticPaths = () => FILMS.map(film => ({ params: { film: film.slug }, props: { film } }));
+---
+<FilmPage film={Astro.props.film} />

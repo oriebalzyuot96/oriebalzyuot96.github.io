@@ -25,7 +25,7 @@ if (!base) {
   await new Promise(ok => server.on('listening', ok));
   base = 'http://127.0.0.1:' + server.address().port;
 }
-const PAGES = ['/', '/work/', '/about/', '/lab/', '/writing/', '/hire/', '/hire/saudi-arabia/', '/tutoring/', '/cssmend/'];
+const PAGES = ['/', '/work/', '/about/', '/lab/', '/writing/', '/hire/', '/hire/saudi-arabia/', '/tutoring/', '/cssmend/', '/films/themes/', '/films/orcanix/'];
 const BOTH = PAGES.flatMap(p => [p, '/ar' + p]);
 const browser = await chromium.launch({ channel: 'chrome' });
 let bad = 0, good = 0;

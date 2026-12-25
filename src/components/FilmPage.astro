@@ -1,0 +1,32 @@
+---
+/* /films/<name>/: one film, large, and where to go next. */
+import Base from '../layouts/Base.astro';
+import PageHead from './PageHead.astro';
+import { useT, langOf } from '../i18n';
+import type { Film } from '../data/films';
+interface Props { film: Film }
+const { film } = Astro.props;
+const lang = langOf(Astro.currentLocale), t = useT(Astro.currentLocale), pre = lang === 'ar' ? '/ar' : '';
+const src = `/assets/videos/${film.video}`;
+---
+<Base title={`${film.title[lang]} · ${lang === 'ar' ? 'عريب الزيوت' : 'Orieb Alzyuot'}`} description={film.text[lang]} ogImage={`/assets/films/${film.slug}.jpg`}>
+  <PageHead title={film.title[lang]} lede={film.text[lang]} crumb={film.title[lang]} />
+  <section class="sec film-page">
+    <div class="wrap">
+      <video controls playsinline preload="metadata" poster={`${src}-poster.jpg`} width="1280" height="720" aria-label={t(film.alt)}>
+        <source src={`${src}.mp4`} type="video/mp4" />
+      </video>
+      <div class="cta">
+        {film.site && <a class="btn primary" href={film.site}>{lang === 'ar' ? 'جرّب القالب' : 'Open the live demo'}</a>}
+        <a class:list={['btn', !film.site && 'primary']} href={`${pre}/work/#themes`}>{film.more[lang]}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .film-page{padding-block:clamp(20px,3vw,32px) 64px}
+  .film-page video{display:block;width:100%;max-width:clamp(20rem,calc((100svh - 430px)*16/9),64rem);height:auto;aspect-ratio:16/9;margin-inline:auto;border-radius:var(--r-l);background:#000;box-shadow:var(--shadow-lg)}
+  @media (max-width:640px){.film-page video{max-width:none}}
+  .film-page .cta{justify-content:center;margin-top:1.75rem}
+</style>
