@@ -1,11 +1,33 @@
-[
-  { "id": "orcanix", "path": "orcanix-site/", "to": 0.34, "s": 4, "skin": "mochi", "kicker": "Admin template", "title": "Orcanix", "text": "Dashboards and sign-in pages, Arabic first." },
-  { "id": "festival", "path": "gv-concept/", "to": 0.8, "s": 4.4, "skin": "aurora", "kicker": "3D concept", "title": "Festival night", "text": "Scroll to fly through the park. My own concept, not affiliated with any park." },
-  { "id": "zujaj", "path": "zujaj/", "to": 0.4, "s": 4, "skin": "mochi", "kicker": "Glass interface", "title": "Zujaj", "text": "Frosted glass, and a theme from any colour." },
-  { "id": "jamra", "path": "samples/burger/", "to": 0.36, "s": 4.4, "skin": "ember", "kicker": "3D scroll story", "title": "JAMRA", "text": "The burger comes apart as you scroll. An invented restaurant." },
-  { "id": "noctiluca", "path": "samples/descent/", "to": 0.7, "s": 4.4, "skin": "deepsea", "kicker": "3D studio site", "title": "Noctiluca", "text": "A jellyfish follows you into the deep sea. An invented studio." },
-  { "id": "goodday", "path": "samples/bakery/", "to": 0.36, "s": 2.8, "skin": "sakura", "kicker": "Team project, rebuilt", "title": "GoodDay Bakery", "text": "An online bakery with a 3D cake builder." },
-  { "id": "bta3klo", "path": "samples/bta3klo/", "to": 0.34, "s": 2.8, "skin": "peach", "kicker": "Team project, rebuilt", "title": "Bta3 Kolo", "text": "Find the right pro for every job at home." },
-  { "id": "travelnji", "path": "samples/travelnji/", "to": 0.36, "s": 2.8, "skin": "forest", "kicker": "Team project, rebuilt", "title": "Travelnji", "text": "Sustainable travel in Jordan, on a 3D map." },
-  { "id": "teacher", "path": "samples/greenfield/", "to": 0.38, "s": 2.8, "skin": "sky", "kicker": "Team project, rebuilt", "title": "Book a Teacher", "text": "Private tutors by subject and city." }
-]
+{
+  "cover": {
+    "site": "oriebalzyuot96.github.io/work",
+    "kicker": "Website themes",
+    "title": "Nine live",
+    "accent": "themes",
+    "ar": "عريب الزيوت · ثيمات ومواقع من تصميمي",
+    "chips": [
+      "3D and scroll stories",
+      "EN / العربية",
+      "Dashboards"
+    ],
+    "badge": "Open them now",
+    "back": "noctiluca",
+    "front": "jamra",
+    "arShort": "ثيمات ومواقع من تصميمي",
+    "show": "jamra",
+    "frame": 84,
+    "length": "0:39"
+  },
+  "end": "Open all nine themes",
+  "items": [
+    {"id":"orcanix","path":"orcanix-site/","to":0.34,"s":4,"skin":"mochi","kicker":"Admin template","title":"Orcanix","text":"Dashboards and sign-in pages, Arabic first.","url":"oriebalzyuot96.github.io/orcanix-site"},
+    {"id":"festival","path":"gv-concept/","to":0.8,"s":4.4,"skin":"aurora","kicker":"3D concept","title":"Festival night","text":"Scroll to fly through the park. My own concept, not affiliated with any park.","url":"oriebalzyuot96.github.io/gv-concept"},
+    {"id":"zujaj","path":"zujaj/","to":0.4,"s":4,"skin":"mochi","kicker":"Glass interface","title":"Zujaj","text":"Frosted glass, and a theme from any colour.","url":"oriebalzyuot96.github.io/zujaj"},
+    {"id":"jamra","path":"samples/burger/","to":0.36,"s":4.4,"skin":"ember","kicker":"3D scroll story","title":"JAMRA","text":"The burger comes apart as you scroll. An invented restaurant.","url":"oriebalzyuot96.github.io/samples/burger"},
+    {"id":"noctiluca","path":"samples/descent/","to":0.7,"s":4.4,"skin":"deepsea","kicker":"3D studio site","title":"Noctiluca","text":"A jellyfish follows you into the deep sea. An invented studio.","url":"oriebalzyuot96.github.io/samples/descent"},
+    {"id":"goodday","path":"samples/bakery/","to":0.36,"s":2.8,"skin":"sakura","kicker":"Team project, rebuilt","title":"GoodDay Bakery","text":"An online bakery with a 3D cake builder.","url":"oriebalzyuot96.github.io/samples/bakery"},
+    {"id":"bta3klo","path":"samples/bta3klo/","to":0.34,"s":2.8,"skin":"peach","kicker":"Team project, rebuilt","title":"Bta3 Kolo","text":"Find the right pro for every job at home.","url":"oriebalzyuot96.github.io/samples/bta3klo"},
+    {"id":"travelnji","path":"samples/travelnji/","to":0.36,"s":2.8,"skin":"forest","kicker":"Team project, rebuilt","title":"Travelnji","text":"Sustainable travel in Jordan, on a 3D map.","url":"oriebalzyuot96.github.io/samples/travelnji"},
+    {"id":"teacher","path":"samples/greenfield/","to":0.38,"s":2.8,"skin":"sky","kicker":"Team project, rebuilt","title":"Book a Teacher","text":"Private tutors by subject and city.","url":"oriebalzyuot96.github.io/samples/greenfield"}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "cover": {
+    "site": "oriebalzyuot96.github.io/orcanix-site",
+    "kicker": "Admin template",
+    "title": "Meet",
+    "accent": "Orcanix",
+    "ar": "أوركانيكس · قالب لوحات تحكم يبدأ من العربية",
+    "chips": [
+      "55 pages",
+      "EN / العربية",
+      "6 frameworks"
+    ],
+    "badge": "By Orieb Alzyuot",
+    "back": "landing",
+    "front": "theme",
+    "arShort": "قالب لوحات تحكم بالعربية",
+    "show": "color",
+    "frame": 112,
+    "length": "0:44"
+  },
+  "end": "An admin template everyone can use",
+  "items": [
+    {"id":"theme","skin":"mochi","kicker":"Themes and skins","title":"One click","text":"Light, dark and high contrast, with five skins.","url":"Orcanix / dashboards / analytics"},
+    {"id":"color","skin":"lavender","kicker":"Your brand","title":"Any colour","text":"Pick your brand colour. The text on it stays readable.","url":"Orcanix / dashboards / analytics"},
+    {"id":"arabic","skin":"forest","kicker":"العربية","title":"Arabic first","text":"Right to left, with Hijri dates.","url":"Orcanix / apps / calendar"},
+    {"id":"access","skin":"carbon","kicker":"Accessibility","title":"For everyone","text":"Contrast schemes, greyscale and larger text.","url":"Orcanix / dashboards / ecommerce"},
+    {"id":"apps","skin":"night","kicker":"Apps","title":"Ready to work","text":"Kanban, chat, finance and more.","url":"Orcanix / apps"},
+    {"id":"landing","skin":"deepsea","kicker":"Landing pages","title":"3D pages","text":"Six landing pages come with the template.","url":"Orcanix / pages / landing"}
+  ]
+}

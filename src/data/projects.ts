@@ -174,7 +174,7 @@ export const PROJECTS: Project[] = [
   /* ───────── 04 · themes & design samples ───────── */
   { id: 'p-orcanix', key: 'orx', part: 'theme', c: 'theme', pill: ['gated', 'st.product'], hl: 3, float: ['', 'orx.float'],
     tags: ['Admin template', 'SaaS', 'Arabic RTL', 'WCAG 2.2', 'Dark mode'],
-    media: img('oriebalzyuot96.github.io/orcanix-site', '/assets/orcanix.jpg', 'orx.alt'),
+    media: { ...img('oriebalzyuot96.github.io/orcanix-site', '/assets/videos/orcanix-film-poster.jpg', 'orx.alt', 1280, 720), film: 'orcanix-film' },
     actions: [{ kind: 'link', href: 'https://oriebalzyuot96.github.io/orcanix-site/', label: 'orx.open', primary: true }] },
   { id: 'p-gv-concept', key: 'gvc', part: 'theme', c: 'theme', pill: ['live', 'gvc.pill'], hl: 3, float: ['🎡', 'gvc.float'],
     tags: ['Three.js', '3D', 'Scroll story', 'Arabic RTL', 'Concept'],

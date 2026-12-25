@@ -17,3 +17,18 @@ main.scene.theme:not(.scene--grounds, .cover) { grid-template-columns: 18.5rem 1
   .window { align-self: start; }
   .cover--themes h1 { font-size: 74px; } .cover--themes .float--a { right: 690px; bottom: 380px; }
 }
+@media (min-aspect-ratio: 1) { .cover .url[data-long] { font-size: 17px; } }
+@media (min-aspect-ratio: 1) { .theme .url[data-long] { padding-inline: 1rem; font-size: 0.7rem; } }
+.card .logo { top: 48px; left: 60px; }
+.card__say { position: absolute; top: 158px; left: 60px; width: 470px; text-align: start; }
+.card__say .kicker { font-size: 22px; } .card__say h1 { margin: 14px 0 20px; font-size: 98px; line-height: 0.98; letter-spacing: -0.045em; }
+.card__ar { color: var(--o-ink-2); font-size: 32px; font-weight: 600; text-align: left; }
+.card__url { position: absolute; bottom: 46px; left: 60px; padding: 12px 22px; border-radius: 99px; background: var(--o-surface); box-shadow: 0 14px 34px -16px rgb(30 20 80 / 0.35); color: var(--o-ink); font: 700 18px 'JetBrains Mono', monospace; }
+.card__film { position: absolute; top: 74px; right: -34px; width: 640px; padding-top: 30px; border: 4px solid #fff; border-radius: 24px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px -30px rgb(20 10 60 / 0.55); rotate: -2.5deg; }
+.card__film i { position: absolute; top: 9px; left: 14px; width: 11px; height: 11px; border-radius: 50%; background: #d4cdea; } .card__film i:nth-child(2) { left: 32px; } .card__film i:nth-child(3) { left: 50px; }
+.card__film img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.play { position: absolute; inset: 30px 0 0; display: grid; place-items: center; width: 118px; height: 118px; margin: auto; border: 6px solid #fff; border-radius: 50%; background: var(--o-accent); color: var(--o-accent-ink); box-shadow: 0 18px 44px -10px rgb(0 0 0 / 0.55); }
+.play svg { width: 54px; height: 54px; translate: 3px 0; }
+.card__film b { position: absolute; bottom: 18px; left: 20px; padding: 6px 14px; border-radius: 10px; background: rgb(0 0 0 / 0.78); color: #fff; font: 700 22px 'JetBrains Mono', monospace; }
+.card__me { position: absolute; right: 44px; bottom: 34px; width: 178px; height: 178px; border: 6px solid #fff; border-radius: 50%; overflow: hidden; background: var(--o-soft, #e8e0ff); box-shadow: 0 22px 44px -16px rgb(20 10 60 / 0.6); }
+.card__me img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; }

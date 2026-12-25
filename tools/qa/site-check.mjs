@@ -140,6 +140,20 @@ if (part === 'cssmend') {
 }
 
 if (part === 'use') {
+  // The two round buttons keep to their own corners at every size, and the message appears over the page, not inside it
+  for (const [url, width] of [['/work/', 1508], ['/ar/work/', 1508], ['/work/', 375], ['/ar/work/', 375]]) {
+    const { p, errors, done } = await open(url, { viewport: { width, height: 720 } });
+    const at = `${url} ${width}px`, top = p.locator('#toTop');
+    check(await top.isHidden(), at + ' back to top waits until you scroll');
+    await p.evaluate(() => scrollTo(0, 1500)); await p.waitForTimeout(700);
+    const [t, a] = [await top.boundingBox(), await p.locator('.fab.a11y').boundingBox()], rtl = url.startsWith('/ar');
+    check(t && t.x >= 0 && t.x + t.width <= width && t.y + t.height <= 720 && (rtl ? t.x < width / 2 : t.x > width / 2), at + ' back to top sits in its corner');
+    check(t && (t.x + t.width <= a.x || a.x + a.width <= t.x), at + ' back to top is clear of the accessibility button');
+    await top.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(700);
+    check(await p.evaluate(() => scrollY === 0 && !!document.activeElement.closest('#hdr')), at + ' Enter goes to the top and focus moves to the header');
+    check(await p.evaluate(() => { const e = document.getElementById('toast'); e.classList.add('show'); return getComputedStyle(e).position; }) === 'fixed', at + ' message floats over the page');
+    check(!errors.length, at + ' ' + errors.join()); await done();
+  }
   const shown = (p, id) => p.locator(`#${id} .show-media`).evaluate(e => { const s = getComputedStyle(e); return s.visibility === 'visible' && +s.opacity > .9 && e.offsetHeight > 0; });
   for (const pre of ['', '/ar']) {
     const { p, errors, done } = await open(pre + '/');

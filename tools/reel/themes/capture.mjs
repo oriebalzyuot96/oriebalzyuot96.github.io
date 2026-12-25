@@ -8,7 +8,7 @@ const puppeteer = createRequire(pathToFileURL(join(process.env.PELAGIC, 'tests/e
 const [out, fpsArg = '30', only] = process.argv.slice(2);
 const FPS = Number(fpsArg);
 const clock = readFileSync(join(process.env.PELAGIC, 'tools/film/clock.js'), 'utf8');
-const jobs = JSON.parse(readFileSync(new URL('themes.json', import.meta.url), 'utf8')).filter((t) => !only || only.split(',').includes(t.id));
+const jobs = JSON.parse(readFileSync(new URL('themes.json', import.meta.url), 'utf8')).items.filter((t) => !only || only.split(',').includes(t.id));
 const browser = await puppeteer.launch({ executablePath: process.env.PUPPETEER_EXECUTABLE_PATH, headless: true, args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist'] });
 const ease = (p) => (p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2);
 await Promise.all(Array.from({ length: 3 }, async () => {

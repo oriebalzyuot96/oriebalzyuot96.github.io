@@ -13,7 +13,7 @@ const t = useT(Astro.currentLocale);
 <button class="totop" id="toTop" aria-label={t('top.aria')}>
   <svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="track" cx="32" cy="32" r="28"></circle><circle class="fill" id="topRing" cx="32" cy="32" r="28" pathLength="100"></circle></svg>
   <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V6M6 11l6-6 6 6"></path></svg></span>
-  <span class="pct" id="topPct" aria-hidden="true">0%</span>
+  <span class="tip" aria-hidden="true"><Fragment set:html={t('top.aria')} /><span class="pct" id="topPct">0%</span></span>
 </button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

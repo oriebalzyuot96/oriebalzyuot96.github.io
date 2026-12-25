@@ -501,7 +501,10 @@
     if (rail) { rail.style.transform = `scaleY(${p.toFixed(4)})`; const hd = rail.nextElementSibling; if (hd) hd.style.transform = `translateY(${(p * rail.parentElement.clientHeight).toFixed(1)}px)`; }
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-  top.addEventListener('click', () => scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }));
+  top.addEventListener('click', e => {
+    scrollTo({ top: 0, behavior: reducedMotion() ? 'auto' : 'smooth' });
+    if (e.detail === 0) $('#hdr a')?.focus({ preventScroll: true }); // keyboard: the button hides at the top, so carry on from the header
+  });
   /* ───────── page tabs (/work, /about, /lab): APG tabs with automatic activation, hash = selected tab ───────── */
   const tabBar = $('[data-ptabs]');
   const ptabs = tabBar ? $$('[role=tab]', tabBar) : [];

@@ -405,8 +405,6 @@ footer a{color:var(--accent);font-weight:600}
 .fab svg{width:25px;height:25px}
 .fab.a11y{inset-inline-start:20px;bottom:20px;background:linear-gradient(135deg,var(--accent),var(--accent-3));color:var(--accent-ink)}
 .fab.a11y:hover{transform:scale(1.08) rotate(-8deg)}
-.fab.totop{inset-inline-end:20px;bottom:20px;background:var(--surface);color:var(--accent);border:1px solid var(--line);opacity:0;pointer-events:none}
-.fab.totop.show{opacity:1;pointer-events:auto}
 .fab .count{top:0;inset-inline-end:0}
 .toast{position:fixed;bottom:92px;inset-inline-start:50%;translate:-50% 20px;z-index:200;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s}
 :root[dir="rtl"] .toast{translate:50% 20px}
@@ -678,23 +676,29 @@ footer.site-footer .wrap{display:block}
 :root[data-contrast="yellow"] .ft-sign{background:none;color:#ff0;-webkit-text-fill-color:#ff0}
 
 /* ───────── back to top v2: scroll-progress ring ───────── */
-.totop{position:fixed;z-index:85;inset-inline-end:20px;bottom:20px;width:62px;height:62px;border-radius:50%;border:0;padding:0;
-  background:var(--surface);color:var(--accent);box-shadow:var(--shadow-lg);display:grid;place-items:center;
-  opacity:0;transform:translateY(16px) scale(.85);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
-.totop.show{opacity:1;transform:none;pointer-events:auto}
+.totop{position:fixed;z-index:85;inset-inline-end:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));width:56px;height:56px;padding:0;border:0;border-radius:50%;
+  display:grid;place-items:center;background:var(--surface);color:var(--accent);box-shadow:var(--shadow-lg),0 0 0 1px var(--line);
+  opacity:0;visibility:hidden;transform:translateY(14px) scale(.9);transition:opacity .25s,transform .35s cubic-bezier(.2,1.3,.4,1),visibility 0s .25s,background .2s,color .2s}
+.totop.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .totop .ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
 .totop .ring circle{fill:none;stroke-width:4}
-.totop .ring .track{stroke:var(--line)}
-.totop .ring .fill{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .15s linear}
-.totop .arrow{display:grid;place-items:center;width:22px;height:22px;transition:transform .3s}
+.totop .ring .track{stroke:var(--soft)}
+.totop .ring .fill{stroke:currentColor;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .15s linear}
+.totop .arrow{display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,1.6,.4,1)}
 .totop .arrow svg{width:22px;height:22px}
-.totop .pct{position:absolute;bottom:-20px;font:700 .68rem var(--mono);color:var(--ink-3);opacity:0;transition:opacity .2s}
-.totop:hover .arrow,.totop:focus-visible .arrow{animation:hop .7s cubic-bezier(.3,1.6,.5,1) infinite}
-.totop:hover .pct,.totop:focus-visible .pct{opacity:1}
-.totop:hover{background:linear-gradient(135deg,var(--accent),var(--accent-3));color:var(--accent-ink)}
-.totop:hover .ring .track{stroke:transparent}.totop:hover .ring .fill{stroke:var(--accent-ink)}
-@keyframes hop{50%{transform:translateY(-5px)}}
-:root[data-contrast="yellow"] .totop{background:#000;color:#ff0;border:2px solid #ff0}
+.totop .tip{position:absolute;inset-inline-end:calc(100% + 10px);inset-block:0;height:max-content;margin-block:auto;padding:8px 14px;border-radius:999px;background:var(--ink);color:var(--bg);
+  font-size:.84rem;font-weight:700;line-height:1.3;white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(8px);transition:opacity .2s,transform .25s}
+:root[dir="rtl"] .totop .tip{transform:translateX(-8px)}
+.totop .pct{margin-inline-start:6px;font-family:var(--mono);opacity:.8}
+.totop:hover,.totop:focus-visible{background:var(--accent);color:var(--accent-ink)}
+.totop:hover .track,.totop:focus-visible .track{stroke:transparent}
+.totop:hover .arrow,.totop:focus-visible .arrow{transform:translateY(-3px)}
+.totop:active .arrow{transform:translateY(-7px)}
+:root .totop:hover .tip,:root .totop:focus-visible .tip{opacity:1;transform:none}
+@media (max-width:640px){.totop{width:50px;height:50px}.totop .tip{display:none}}
+:root[data-contrast="yellow"] .totop{background:#000;color:#ff0;box-shadow:0 0 0 2px #ff0}
+:root[data-contrast="yellow"] .totop:hover,:root[data-contrast="yellow"] .totop:focus-visible{background:#ff0;color:#000}
+@media (forced-colors:active){.totop{border:2px solid ButtonText}}
 @media print{.totop{display:none!important}}
 #contact{padding-bottom:24px}
 

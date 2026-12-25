@@ -46,7 +46,7 @@ section.sec{padding:clamp(56px,7vw,96px) 0}
 @media (max-width:760px){.names{grid-template-columns:minmax(0,1fr)}.names ul{gap:2px 18px}}
 
 /* ───────── featured work: a list and its stage ───────── */
-.show{position:relative}
+.showreel{position:relative}
 .show-group{font:600 1rem/1.4 var(--font);color:var(--ink-2);margin:0;padding:0 0 10px;border-bottom:2px solid var(--ink)}
 :root[lang="ar"] .show-group{font-family:var(--font-ar)}
 .show-item~.show-group{margin-top:34px}
@@ -79,7 +79,7 @@ section.sec{padding:clamp(56px,7vw,96px) 0}
   .show-list{width:39%}
   .show-media{position:absolute;inset-block:0;inset-inline-end:0;width:57%;visibility:inherit}
   /* the soft stage is drawn once, behind every picture */
-  .show::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:57%;border-radius:var(--r-l);background:var(--soft)}
+  .showreel::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:57%;border-radius:var(--r-l);background:var(--soft)}
   .show-pic{height:100%;padding:clamp(20px,2.6vw,36px);display:grid;align-content:center}
   .show-item:not(.on) .show-media{opacity:0;transform:translateY(18px)}
   .show-media{transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1),visibility .35s}
@@ -90,7 +90,7 @@ section.sec{padding:clamp(56px,7vw,96px) 0}
 }
 @media (max-width:960px){.show-media{padding:4px 0 18px}.show-pic .frame{box-shadow:none}.show-pic .mock{font-size:.72rem;padding:14px;gap:8px}.show-pic .mock .box{padding:9px;gap:5px}.show-pic .mock .offer{padding:8px 11px}}
 .no-js .show-media{position:static;width:auto;opacity:1;transform:none;padding-block:0 18px}
-.no-js .show::before{display:none}.no-js .show-list{width:auto}
+.no-js .showreel::before{display:none}.no-js .show-list{width:auto}
 
 /* ───────── project cards on /work ───────── */
 .proj .org{flex-direction:column;align-items:flex-start;gap:8px;font-weight:600}
