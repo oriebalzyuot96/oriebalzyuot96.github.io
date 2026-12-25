@@ -143,7 +143,7 @@ if (part === 'use') {
   const shown = (p, id) => p.locator(`#${id} .show-media`).evaluate(e => { const s = getComputedStyle(e); return s.visibility === 'visible' && +s.opacity > .9 && e.offsetHeight > 0; });
   for (const pre of ['', '/ar']) {
     const { p, errors, done } = await open(pre + '/');
-    check(await p.locator('.show-item').count() === 9, pre + ' nine projects');
+    check(await p.locator('.show-item').count() === 10, pre + ' ten projects');
     check(await p.locator('.show-item.on').count() === 1 && await shown(p, 'f-wasl'), pre + ' first project open');
     const kh = p.locator('#f-penvia .show-h button');
     await kh.click(); await p.waitForTimeout(500);
@@ -177,12 +177,12 @@ if (part === 'use') {
   }
   { // no JavaScript: every project is readable
     const { p, done } = await open('/', { javaScriptEnabled: false });
-    check(await p.locator('.show-item .p-sum >> visible=true').count() === 9, 'no JavaScript: all projects open');
+    check(await p.locator('.show-item .p-sum >> visible=true').count() === 10, 'no JavaScript: all projects open');
     check(await p.locator('h1').isVisible(), 'no JavaScript: headline'); await done();
   }
   { // work page: tabs, filters, all cards
     const { p, errors, done } = await open('/work/');
-    check(await p.locator('.proj').count() === 57, 'work: 57 cards');
+    check(await p.locator('.proj').count() === 58, 'work: 58 cards');
     await p.locator('.chip[data-f="fin"]').click(); await p.waitForTimeout(400);
     check(await p.locator('.proj >> visible=true').count() === 1, 'work: filter');
     await done(); check(!errors.length, 'work errors ' + errors.join('; '));
