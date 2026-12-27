@@ -27,8 +27,8 @@ const pre = Astro.currentLocale === 'ar' ? '/ar' : '';
         <span data-pause-label={t('fx.pause')} data-play-label={t('fx.play')}><Fragment set:html={t('fx.pause')} /></span>
       </button>
       <div class="hero3d" id="hero3d" aria-hidden="true">
-        <picture class="studio-still lt"><source media="(max-width: 640px)" srcset="/assets/studio/still-light-m.webp" width="800" height="760"><img src="/assets/studio/still-light.webp" alt="" width="1600" height="720" loading="lazy" fetchpriority="high" decoding="async" fetchpriority="low"></picture>
-        <picture class="studio-still dk"><source media="(max-width: 640px)" srcset="/assets/studio/still-dark-m.webp" width="800" height="760"><img src="/assets/studio/still-dark.webp" alt="" width="1600" height="720" loading="lazy" fetchpriority="high" decoding="async" fetchpriority="low"></picture>
+        <picture class="studio-still lt"><source media="(max-width: 640px)" srcset="/assets/studio/still-light-m.webp" width="800" height="760"><img src="/assets/studio/still-light.webp" alt="" width="1600" height="720" loading="lazy" fetchpriority="high" decoding="async"></picture>
+        <picture class="studio-still dk"><source media="(max-width: 640px)" srcset="/assets/studio/still-dark-m.webp" width="800" height="760"><img src="/assets/studio/still-dark.webp" alt="" width="1600" height="720" loading="lazy" fetchpriority="high" decoding="async"></picture>
       </div>
       <a class="studio-link" href={`${pre}/work/`}><Fragment set:html={t('studio.link')} /></a>
     </div>

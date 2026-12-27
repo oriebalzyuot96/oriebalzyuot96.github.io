@@ -135,6 +135,8 @@ section.sec{padding:clamp(56px,7vw,96px) 0}
 .contact .avail{list-style:none;padding:0;gap:4px 22px;font-weight:600}
 .contact .avail li+li::before{content:"·";margin-inline-end:22px}
 .contact :focus-visible{outline-color:currentColor}
+/* the ink button takes the card colour as its text, so its ring needs the colour that reads on the card */
+.contact .collab .collab-btn:focus-visible{outline:3px solid var(--accent-ink);outline-offset:8px}
 @media (max-width:860px){.contact.card{grid-template-columns:minmax(0,1fr)}.contact .collab{grid-column:1;grid-row:auto;height:170px}}
 
 /* footer: quiet after the close */
