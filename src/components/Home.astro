@@ -1,7 +1,8 @@
 ---
-/* Home: short and scannable. Hero → proof → featured work → libraries & tools → experience → writing → contact.
+/* Home: short and scannable. Hero (Pip on the headline) → 3D desk → proof → featured work → libraries & tools → experience → writing → contact.
    Everything else lives on /work, /about, /lab, /writing and /hire; old home anchors are redirected (Base.astro). */
 import Hero from './sections/Hero.astro';
+import Studio from './sections/Studio.astro';
 import ProofStrip from './sections/ProofStrip.astro';
 import FeaturedWork from './sections/FeaturedWork.astro';
 import LibrariesRow from './sections/LibrariesRow.astro';
@@ -10,4 +11,4 @@ import Writing from './sections/Writing.astro';
 import TutoringCard from './sections/TutoringCard.astro';
 import Contact from './sections/Contact.astro';
 ---
-<Hero /><ProofStrip /><FeaturedWork /><LibrariesRow /><ExperienceSummary /><TutoringCard /><Writing limit={3} /><Contact />
+<Hero /><Studio /><ProofStrip /><FeaturedWork /><LibrariesRow /><ExperienceSummary /><TutoringCard /><Writing limit={3} /><Contact />

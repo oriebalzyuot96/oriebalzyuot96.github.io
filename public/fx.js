@@ -143,7 +143,7 @@
     try { const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); } catch (e) { return false; }
   }
   const canRun = () => host && !OA.reducedMotion() && !matchMedia('(forced-colors: active)').matches && root.getAttribute('data-contrast') !== 'yellow' && (navigator.connection?.saveData !== true);
-  // tells the boot splash (Base.astro) whether the 3D hero is coming: 'ready', 'skip' or 'fail'
+  // tells the boot splash (Base.astro) not to wait for the 3D desk
   const HERO_URL = '/hero3d.js?v=5';
   const signal3D = state => document.dispatchEvent(new CustomEvent('oa:hero3d', { detail: state }));
   function boot3D() {
@@ -158,21 +158,19 @@
   }
   const later = cb => ('requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 1800 }) : setTimeout(cb, 600));
   const start3D = () => later(boot3D);
-  // during the first-visit splash the module is fetched and evaluated straight away (its progress milestone);
-  // mounting (shader compile) still waits for load + idle so it never holds the splash or the main thread
-  if (root.dataset.boot === 'splash') {
-    if (!canRun() || !webglOK()) signal3D('skip');
-    else import(HERO_URL).then(() => signal3D('ready'), () => signal3D('fail'));
-  }
-  const kick3D = () => { if (document.readyState === 'complete') start3D(); else addEventListener('load', start3D, { once: true }); };
-  if (root.dataset.boot === 'splash' && !window.__oaBootLeft) document.addEventListener('oa:boot-leave', () => setTimeout(kick3D, 1600), { once: true });
-  else kick3D();
+  // the desk sits below the opening: the splash does not wait for it, and it mounts when it is about to be seen
+  if (root.dataset.boot === 'splash') signal3D('skip');
+  let near = false;
+  if (host) new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return; io.disconnect(); near = true;
+    if (document.readyState === 'complete') start3D(); else addEventListener('load', start3D, { once: true });
+  }, { rootMargin: '300px' }).observe(host);
 
   // follow preference changes: colours, theme, motion
   document.addEventListener('oa:prefs', () => {
     if (hero && !canRun()) { hero.destroy(); hero = null; window.__hero3d = null; }
     else if (hero) requestAnimationFrame(() => hero.setColors());
-    else if (canRun()) start3D();
+    else if (near && canRun()) start3D();
     if (OA.reducedMotion()) $$('[data-parallax]').forEach(el => { el.style.transform = ''; });
   });
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => hero && hero.setColors());

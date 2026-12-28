@@ -876,5 +876,18 @@
  "bk.s": "A bootcamp bakery rebuilt in React 19, with a 3D cake builder and full checkout.",
  "b3.s": "A home-services marketplace rebuilt in Next.js with a complete booking flow.",
  "tv.s": "A sustainable-travel guide to Jordan with a 3D map and a trip planner.",
- "gf.s": "A tutor marketplace rebuilt in React 19: search, timetables and connect requests."
+ "gf.s": "A tutor marketplace rebuilt in React 19: search, timetables and connect requests.",
+ "pip.aria": "Say hi to the {}",
+ "pip.pals": "whale|star|octopus",
+ "pip.pal": "Friend",
+ "pip.say": "hop!|hup!|wee!|splash!|boop!",
+ "pip.nom": "nom nom|yum!|more?",
+ "pip.toss": "wheee!",
+ "pip.tray": "Play",
+ "pip.feed": "Feed",
+ "pip.mood": "Mood",
+ "pip.moods": "happy|focused|sleepy",
+ "pip.look": "Themes",
+ "pip.hi": "Say hi",
+ "pip.dock": "Explore"
 }

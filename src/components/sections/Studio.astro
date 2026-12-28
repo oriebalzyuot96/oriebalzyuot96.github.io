@@ -1,0 +1,18 @@
+---
+import { useT } from '../../i18n';
+const t = useT(Astro.currentLocale);
+const pre = Astro.currentLocale === 'ar' ? '/ar' : '';
+---
+<section class="studio-sec" id="studio">
+  <div class="wrap">
+    <!-- 3D studio desk: her real projects on a laptop + phone, skill cards and tech tokens.
+         The still image is the no-WebGL / reduced-motion version; the canvas fades in over it (fixed height, no CLS). -->
+    <div class="studio">
+      <div class="hero3d" id="hero3d" aria-hidden="true">
+        <picture class="studio-still lt"><source media="(max-width: 640px)" srcset="/assets/studio/still-light-m.webp" width="800" height="760"><img src="/assets/studio/still-light.webp" alt="" width="1600" height="720" loading="lazy" decoding="async"></picture>
+        <picture class="studio-still dk"><source media="(max-width: 640px)" srcset="/assets/studio/still-dark-m.webp" width="800" height="760"><img src="/assets/studio/still-dark.webp" alt="" width="1600" height="720" loading="lazy" decoding="async"></picture>
+      </div>
+      <a class="studio-link" href={`${pre}/work/`}><Fragment set:html={t('studio.link')} /></a>
+    </div>
+  </div>
+</section>
