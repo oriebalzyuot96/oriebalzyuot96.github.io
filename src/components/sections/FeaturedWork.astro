@@ -34,7 +34,7 @@ const firstId = groups[0].items[0].id;
                 <h4 class="show-h"><button type="button" aria-expanded={c.id === firstId ? 'true' : 'false'} aria-controls={`${id}-b`}><span class="p-title"><Fragment set:html={c.title} /></span><i aria-hidden="true"></i></button></h4>
                 <div class="show-body" id={`${id}-b`}><div class="show-in">
                   <div class="show-media"><div class="show-pic"><ProjectMedia card={c} /></div></div>
-                  <div class="org"><span>{c.company ? <><bdi>{c.company.org}</bdi>{c.company.fe && <span class="co-tag"><Fragment set:html={t('lbl.fe')} /></span>}</> : <Fragment set:html={c.org} />}</span><span class={`pill ${c.pill[0]}`}><span class="d"></span><span><Fragment set:html={c.pill[1]} /></span></span></div>
+                  <div class="org"><span>{c.company ? <><bdi lang="en">{c.company.org}</bdi>{c.company.fe && <span class="co-tag"><Fragment set:html={t('lbl.fe')} /></span>}</> : <Fragment set:html={c.org} />}</span><span class={`pill ${c.pill[0]}`}><span class="d"></span><span><Fragment set:html={c.pill[1]} /></span></span></div>
                   <ProjectBody card={c} id={id} />
                 </div></div>
               </article>

@@ -18,7 +18,7 @@ const H = headingLevel;
   </div>
   <div class="p-body">
     <div class="org">
-      <span>{card.company ? <><bdi>{card.company.org}</bdi>{card.company.fe && <span class="co-tag"><Fragment set:html={t('lbl.fe')} /></span>}</> : <Fragment set:html={card.org} />}</span>
+      <span>{card.company ? <><bdi lang="en">{card.company.org}</bdi>{card.company.fe && <span class="co-tag"><Fragment set:html={t('lbl.fe')} /></span>}</> : <Fragment set:html={card.org} />}</span>
       <span class={`pill ${card.pill[0]}`}><span class="d"></span><span><Fragment set:html={card.pill[1]} /></span></span>
     </div>
     <H class={card.titleLtr ? 'p-title ltr' : 'p-title'} dir={card.titleLtr ? 'ltr' : undefined}><Fragment set:html={card.title} /></H>

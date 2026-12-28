@@ -412,6 +412,7 @@ html:not([data-vt])::view-transition-new(root){animation:vtIn .5s var(--ease-out
   .card.featured{border:2px solid Highlight!important}
   .btn.primary,.chip[aria-pressed="true"],.seg button[aria-checked="true"],.look[aria-checked="true"],.preset[aria-pressed="true"],.menu a.active{border:2px solid Highlight!important;outline:2px solid Highlight}
   :focus-visible{outline:3px solid Highlight!important;box-shadow:none!important}
+  .show-h button,.fab{border:1px solid ButtonText!important}
   [aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
   .ptab[aria-selected="true"]{border:2px solid Highlight!important}
   .rot .w,.t-clock .time,.pj-num,.ft-sign,.hero h1 .rot .w{background:none!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}

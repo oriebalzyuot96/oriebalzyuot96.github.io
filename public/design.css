@@ -213,3 +213,6 @@ section.sec .cta{justify-content:flex-start}
 /* long words and text at 200% stay on the screen: found and tested with cssmend */
 .skip,.hello,.line,.contact .c-way>a,h3,.ft-cols a{overflow-wrap:anywhere}
 .w{white-space:normal}
+
+/* Arabic letters are joined: no space between them, and none taken away */
+:root[lang="ar"] :is(h1,h2,h3,h4),.ar-text{letter-spacing:0}

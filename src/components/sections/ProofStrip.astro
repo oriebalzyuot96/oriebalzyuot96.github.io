@@ -15,7 +15,7 @@ const items = [
 <section class="proof" aria-label={t('proof.aria')}>
   <div class="wrap">
     <ul class="proof-list">
-      {items.map(([n, l]) => <li class="reveal"><b class="proof-n" set:html={n} /><span set:html={l} /></li>)}
+      {items.map(([n, l]) => <li class="reveal"><b class="proof-n"><bdi dir={/^[+\d]/.test(n) ? 'ltr' : undefined} set:html={n} /></b><span set:html={l} /></li>)}
     </ul>
   </div>
   <Logos />
