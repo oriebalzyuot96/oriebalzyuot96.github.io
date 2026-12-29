@@ -58,6 +58,9 @@ const MOCK_MATJARI = `<div class="row"><div class="box"><b>UI / UX case study</b
 
 const img = (bar: string, src: string, altKey: string, w = 1280, h = 800, pos?: string): Media => ({ kind: 'img', bar, src, w, h, altKey, pos });
 const live = (en: string, ar: string): Href => ({ en, ar });
+/** the ten concept sites (private repo: orieb-sites) */
+const SITES = 'https://orieb-sites.pages.dev';
+const site = (slug: string): Href => live(`${SITES}/${slug}/?lang=en`, `${SITES}/${slug}/?lang=ar`);
 
 export const PROJECTS: Project[] = [
   /* ───────── 01 · company projects ───────── */
@@ -217,6 +220,46 @@ export const PROJECTS: Project[] = [
     tags: ['React 19 · Vite', 'Three.js', 'Custom UI kit', 'i18n · RTL', 'a11y'],
     media: img('book a teacher · tutors', '/assets/greenfield.jpg', 'gf.alt'),
     actions: [{ kind: 'link', href: live('/samples/greenfield/', '/samples/greenfield/?lang=ar'), label: 'btn.live', primary: true }] },
+  { id: 'p-ramsh', key: 'rs', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'رمش', hl: 3, float: ['👓', 'rs.float'],
+    tags: ['SVG', 'Configurator', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('ramsh · concept site', '/assets/ramsh.jpg', 'rs.alt'),
+    actions: [{ kind: 'link', href: site('ramsh'), label: 'btn.live', primary: true }] },
+  { id: 'p-zibaq', key: 'zb', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'زئبق', hl: 3, float: ['🪩', 'zb.float'],
+    tags: ['WebGL', 'GLSL shader', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('zibaq · concept site', '/assets/zibaq.jpg', 'zb.alt'),
+    actions: [{ kind: 'link', href: site('zibaq'), label: 'btn.live', primary: true }] },
+  { id: 'p-dafa', key: 'df', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'دفا', hl: 3, float: ['♨️', 'df.float'],
+    tags: ['Canvas', 'Room planner', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('dafa · concept site', '/assets/dafa.jpg', 'df.alt'),
+    actions: [{ kind: 'link', href: site('dafa'), label: 'btn.live', primary: true }] },
+  { id: 'p-naam', key: 'nm', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'نعم', hl: 3, float: ['✅', 'nm.float'],
+    tags: ['SVG', 'Generative design', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('naam · concept site', '/assets/naam.jpg', 'nm.alt'),
+    actions: [{ kind: 'link', href: site('naam'), label: 'btn.live', primary: true }] },
+  { id: 'p-rimal', key: 'rl', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'رمال', hl: 3, float: ['🏜️', 'rl.float'],
+    tags: ['Canvas', 'Scroll storytelling', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('rimal · concept site', '/assets/rimal.jpg', 'rl.alt'),
+    actions: [{ kind: 'link', href: site('rimal'), label: 'btn.live', primary: true }] },
+  { id: 'p-tayyara', key: 'ty', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'طيّارة', hl: 3, float: ['🪁', 'ty.float'],
+    tags: ['Canvas', 'Browser game', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('tayyara · concept site', '/assets/tayyara.jpg', 'ty.alt'),
+    actions: [{ kind: 'link', href: site('tayyara'), label: 'btn.live', primary: true }] },
+  { id: 'p-daftar', key: 'dt', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'دفتر', hl: 3, float: ['📒', 'dt.float'],
+    tags: ['Working demo', 'Print styles', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('daftar · concept site', '/assets/daftar.jpg', 'dt.alt'),
+    actions: [{ kind: 'link', href: site('daftar'), label: 'btn.live', primary: true }] },
+  { id: 'p-khutwa', key: 'kh', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'خطوة', hl: 3, float: ['🦾', 'kh.float'],
+    tags: ['Canvas', 'Inverse kinematics', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('khutwa · concept site', '/assets/khutwa.jpg', 'kh.alt'),
+    actions: [{ kind: 'link', href: site('khutwa'), label: 'btn.live', primary: true }] },
+  { id: 'p-maqass', key: 'mq', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'مقصّ', hl: 3, float: ['🎬', 'mq.float'],
+    tags: ['Canvas', 'Drag and drop', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('maqass · concept site', '/assets/maqass.jpg', 'mq.alt'),
+    actions: [{ kind: 'link', href: site('maqass'), label: 'btn.live', primary: true }] },
+  { id: 'p-mantad', key: 'mn', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'منطاد', hl: 3, float: ['🎈', 'mn.float'],
+    tags: ['Canvas', 'Playful product', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('mantad · concept site', '/assets/mantad.jpg', 'mn.alt'),
+    actions: [{ kind: 'link', href: site('mantad'), label: 'btn.live', primary: true }] },
 ];
 
 export const hrefFor = (h: Href | undefined, isAr: boolean) => (!h ? '' : typeof h === 'string' ? h : isAr ? h.ar : h.en);
