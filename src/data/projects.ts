@@ -58,8 +58,8 @@ const MOCK_MATJARI = `<div class="row"><div class="box"><b>UI / UX case study</b
 
 const img = (bar: string, src: string, altKey: string, w = 1280, h = 800, pos?: string): Media => ({ kind: 'img', bar, src, w, h, altKey, pos });
 const live = (en: string, ar: string): Href => ({ en, ar });
-/** the ten concept sites (private repo: orieb-sites) */
-const SITES = 'https://orieb-sites.pages.dev';
+/** the concept sites (private repo: orieb-sites) */
+export const SITES = 'https://orieb-sites.pages.dev';
 const site = (slug: string): Href => live(`${SITES}/${slug}/?lang=en`, `${SITES}/${slug}/?lang=ar`);
 
 export const PROJECTS: Project[] = [
@@ -220,6 +220,42 @@ export const PROJECTS: Project[] = [
     tags: ['React 19 · Vite', 'Three.js', 'Custom UI kit', 'i18n · RTL', 'a11y'],
     media: img('book a teacher · tutors', '/assets/greenfield.jpg', 'gf.alt'),
     actions: [{ kind: 'link', href: live('/samples/greenfield/', '/samples/greenfield/?lang=ar'), label: 'btn.live', primary: true }] },
+  { id: 'p-cr7', key: 'c7', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'رونالدو', hl: 3, float: ['⚽', 'c7.float'],
+    tags: ['SCSS', 'CSS art', 'i18n · RTL', 'a11y'],
+    media: img('cr7 · concept site', '/assets/cr7.jpg', 'c7.alt'),
+    actions: [{ kind: 'link', href: site('cr7'), label: 'btn.live', primary: true }] },
+  { id: 'p-badr', key: 'bd', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'بدر', hl: 3, float: ['🌕', 'bd.float'],
+    tags: ['Canvas', 'Astronomy', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('badr · concept site', '/assets/badr.jpg', 'bd.alt'),
+    actions: [{ kind: 'link', href: site('badr'), label: 'btn.live', primary: true }] },
+  { id: 'p-najma', key: 'nj', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'نجمة', hl: 3, float: ['⭐', 'nj.float'],
+    tags: ['Canvas', 'Drawing tool', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('najma · concept site', '/assets/najma.jpg', 'nj.alt'),
+    actions: [{ kind: 'link', href: site('najma'), label: 'btn.live', primary: true }] },
+  { id: 'p-marsad', key: 'ms', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'مرصد', hl: 3, float: ['🚀', 'ms.float'],
+    tags: ['NASA API', 'Live search', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('marsad · concept site', '/assets/marsad.jpg', 'ms.alt'),
+    actions: [{ kind: 'link', href: site('marsad'), label: 'btn.live', primary: true }] },
+  { id: 'p-shatranj', key: 'sh', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'شطرنج', hl: 3, float: ['♞', 'sh.float'],
+    tags: ['Game AI', 'Web app', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('shatranj · concept site', '/assets/shatranj.jpg', 'sh.alt'),
+    actions: [{ kind: 'link', href: site('shatranj'), label: 'btn.live', primary: true }] },
+  { id: 'p-hadaf', key: 'hd', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'هدف', hl: 3, float: ['🥅', 'hd.float'],
+    tags: ['Canvas', 'Browser game', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('hadaf · concept site', '/assets/hadaf.jpg', 'hd.alt'),
+    actions: [{ kind: 'link', href: site('hadaf'), label: 'btn.live', primary: true }] },
+  { id: 'p-kaaka', key: 'kk', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'كعكة', hl: 3, float: ['🎂', 'kk.float'],
+    tags: ['SVG', 'Configurator', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('kaaka · concept site', '/assets/kaaka.jpg', 'kk.alt'),
+    actions: [{ kind: 'link', href: site('kaaka'), label: 'btn.live', primary: true }] },
+  { id: 'p-sufra', key: 'sf', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'سفرة', hl: 3, float: ['🍽️', 'sf.float'],
+    tags: ['SVG', 'Restaurant', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('sufra · concept site', '/assets/sufra.jpg', 'sf.alt'),
+    actions: [{ kind: 'link', href: site('sufra'), label: 'btn.live', primary: true }] },
+  { id: 'p-karrasa', key: 'kr', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'كرّاسة', hl: 3, float: ['✏️', 'kr.float'],
+    tags: ['Canvas', 'Drawing tool', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('karrasa · concept site', '/assets/karrasa.jpg', 'kr.alt'),
+    actions: [{ kind: 'link', href: site('karrasa'), label: 'btn.live', primary: true }] },
   { id: 'p-ramsh', key: 'rs', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'رمش', hl: 3, float: ['👓', 'rs.float'],
     tags: ['SVG', 'Configurator', 'Vanilla JS', 'i18n · RTL', 'a11y'],
     media: img('ramsh · concept site', '/assets/ramsh.jpg', 'rs.alt'),
