@@ -300,6 +300,22 @@ export const PROJECTS: Project[] = [
     tags: ['Canvas', 'Playful product', 'Vanilla JS', 'i18n · RTL', 'a11y'],
     media: img('mantad · concept site', '/assets/mantad.jpg', 'mn.alt'),
     actions: [{ kind: 'link', href: site('mantad'), label: 'btn.live', primary: true }] },
+  { id: 'p-matbakh', key: 'mb', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'مطبخ', hl: 3, float: ['🍽️', 'mb.float'],
+    tags: ['Drag and drop', 'Restaurant POS', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('matbakh · concept site', '/assets/matbakh.jpg', 'mb.alt'),
+    actions: [{ kind: 'link', href: site('matbakh'), label: 'btn.live', primary: true }] },
+  { id: 'p-saa', key: 'sa', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'ساعة', hl: 3, float: ['⌚', 'sa.float'],
+    tags: ['Scroll storytelling', 'Product page', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('saa · concept site', '/assets/saa.jpg', 'sa.alt'),
+    actions: [{ kind: 'link', href: site('saa'), label: 'btn.live', primary: true }] },
+  { id: 'p-qahwa', key: 'qh', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'قهوة', hl: 3, float: ['☕', 'qh.float'],
+    tags: ['Scroll storytelling', 'Product page', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('qahwa · concept site', '/assets/qahwa.jpg', 'qh.alt'),
+    actions: [{ kind: 'link', href: site('qahwa'), label: 'btn.live', primary: true }] },
+  { id: 'p-farwa', key: 'fw', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'فروة', hl: 3, float: ['🐶', 'fw.float'],
+    tags: ['Scroll storytelling', 'Local business', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('farwa · concept site', '/assets/farwa.jpg', 'fw.alt'),
+    actions: [{ kind: 'link', href: site('farwa'), label: 'btn.live', primary: true }] },
 ];
 
 export const hrefFor = (h: Href | undefined, isAr: boolean) => (!h ? '' : typeof h === 'string' ? h : isAr ? h.ar : h.en);
