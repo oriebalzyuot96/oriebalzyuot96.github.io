@@ -316,6 +316,10 @@ export const PROJECTS: Project[] = [
     tags: ['Scroll storytelling', 'Local business', 'Vanilla JS', 'i18n · RTL', 'a11y'],
     media: img('farwa · concept site', '/assets/farwa.jpg', 'fw.alt'),
     actions: [{ kind: 'link', href: site('farwa'), label: 'btn.live', primary: true }] },
+  { id: 'p-purple-life', key: 'pl', part: 'theme', c: 'theme', pill: ['live', 'st.live'], altName: 'الحياة البنفسجية', hl: 3, float: ['🌸', 'pl.float'],
+    tags: ['Dashboard', 'Life planner', 'Vanilla JS', 'i18n · RTL', 'a11y'],
+    media: img('purple life · concept site', '/assets/purple-life.jpg', 'pl.alt'),
+    actions: [{ kind: 'link', href: site('purple-life'), label: 'btn.live', primary: true }] },
 ];
 
 export const hrefFor = (h: Href | undefined, isAr: boolean) => (!h ? '' : typeof h === 'string' ? h : isAr ? h.ar : h.en);
